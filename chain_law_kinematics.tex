@@ -1,0 +1,425 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Oc}{\mathbb{O}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\lin}[1]{\langle #1\rangle}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\op}[1]{\hat{#1}}
+\numberwithin{equation}{section}
+
+\title[Nothing stands alone]{Nothing stands alone:\\ quantum kinematics from sequences of answers}
+\author{Alastair Hewitt}
+\address{ant\'E -- Institute for Research in Anticipatory Systems, Boston, MA, USA}
+\email{hewitt@ante.institute}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-0373-993X}{0009-0005-0373-993X}}
+\date{22 December 2026}
+\subjclass[2020]{Primary 81P10; Secondary 81P15, 81P05}
+\keywords{reconstruction of quantum theory, sequential measurement, chain law, projection postulate, transition probability, complex numbers in quantum theory}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+An observer puts questions, one after another, that are answered yes or no. We take as given the probability of every sequence of answers and nothing else: no space, no logic of propositions, no mixtures, no symmetry, no dimension and no second system. We assume three things. (1)~If the no to a question is never followed by some later answer, putting the question makes no difference to that answer. (2)~Every state can be asked for: some answer is certain in it and in no other state. (3)~Nothing stands alone: every open question has a partner, another question that can be put before or after it and whose answer can tell the answer to it; and the order of two noes can matter in a way that no further noes undo. We prove that this holds if and only if the answers are projections on a complex Hilbert space of dimension at least three, among them the projection on every state, the states are dense, and the probability of a sequence is the squared length of what its projections, one after the other, leave of a unit vector. Each assumption has its share. Where three states exclude one another, (1) and~(2) give a space over the real numbers, the complex numbers or the quaternions, or the octonion plane. The order of two noes singles out the complex numbers. And the qubit shows why nothing may stand alone. By itself it has no law, and its probabilities are almost arbitrary. A single question elsewhere, indifferent to it, gives it the rule $\cos^2(\theta/2)$. One consequence is a general law: an answer that could not have been otherwise, given what comes before and after it, makes no difference.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Is the ball in the box? Is it in the left half of the box? If the answer to the former question were no, the answer to the latter could not be yes. So it makes no difference to finding the ball in the left half whether one has asked before if it is in the box. Classically no question makes a difference, and there is nothing to note. In quantum theory questions do change what is found after them, but not in this case. Where only one answer is compatible with what follows, there is no alternative, and nothing with which to interfere.
+
+This paper shows that the kinematics of quantum theory rests on little more than this. An observer puts questions that are answered yes or no, one after another. Given is the probability of every finite sequence of answers, and nothing else: no space, no logic of propositions, no mixtures of states, no symmetry, no continuity, no dimension and no second system. What a sequence of answers leaves is called a state; it is no more than the probabilities of all that may follow. We assume three things.
+\begin{itemize}
+\item[(1)] \emph{Chain law.} If the no to a question is never followed by the answer $R$, then putting the question makes no difference to $R$.
+\item[(2)] \emph{Every state can be asked for.} For every state some answer is certain in it and in no other state.
+\item[(3)] \emph{Order.} Nothing stands alone, and some pair of noes cannot be turned round.
+\end{itemize}
+The precise form is given in Section~\ref{s:assume}. \emph{Nothing stands alone} means that every question that is open in some state has a \emph{partner}: a different question that can be put before or after it with the same result, and whose answer, in some state, tells the answer to it. The rest of (3) is about the order of two noes. Put two polarizers into one arm of an interferometer, and behind them a third that is set to the polarization with which the light came in. What passes all three has the polarization that it had, but in general its phase against the other arm has shifted, and with the two exchanged it shifts the other way. We assume that in some case no further polarizers in this arm make up for the exchange.
+
+Theorem~\ref{t:main} says that (1)--(3) hold if and only if the answers are projections on a complex Hilbert space of dimension at least three, among them the projection on every state, the states are dense among the rays, and
+\[P(Q_1\cdots Q_n)=\|\op Q_n\cdots\op Q_1e\|^2\]
+with a unit vector $e$, the state in which no question has been put. So the space, the projections, the addition of amplitudes, the Born rule and the change of state after an answer all come out. The complex numbers come out as a completion: a countable set of questions, all of whose probabilities are rational, can be enough.
+
+The three assumptions can be read as one idea, and it gives the paper its title. An answer counts only against its alternative (1), a state is given only as the answer to a question (2), and a question stands only beside another (3). Their shares in the result are these.
+
+\emph{The space} comes from (1) and (2). As soon as three states exclude one another, that is, as soon as none can be found where another is given, the states are a dense set of rays of a Hilbert space over $\R$, $\C$ or $\HH$, or of points of the octonion plane, and the probabilities are the standard ones (Theorem~\ref{t:space}).
+
+\emph{The complex numbers} come from the order of two noes (Theorem~\ref{t:order}). Over $\R$ this order never matters. Over $\HH$ and $\Oc$ it does, but another pair of noes always makes up for it. Over $\C$ alone it can matter for good.
+
+\emph{The qubit} shows why nothing may stand alone. If no three states exclude one another, (1) and (2) say next to nothing: states come in pairs, such as spin up and spin down along an axis, and the probabilities between pairs are almost arbitrary. Now, that nothing stands alone is the same as that three states exclude one another, and the same as that a superposition can survive an answer; for all of this it is enough that one question has a partner (Proposition~\ref{p:partner}). A single question elsewhere that has no order with the questions about a qubit is a partner of each of them, and then the rule $\cos^2(\theta/2)$ follows (Proposition~\ref{p:qubit}). So the law of a qubit does not come from the qubit. It comes from there being something else.
+
+The chain law itself is a special case of what it brings about. By Corollary~\ref{c:general}, an answer that could not have been otherwise, given what comes before and after it, makes no difference. It also has a simple source. If the answer to a question is settled by what came before, the question makes no difference; this is the least one can ask. The chain law says the same of an answer that is settled by what comes after. For one half of a maximally entangled pair the latter follows from the former, because every sequence of answers can be read off the other half in the reverse order (Section~\ref{s:rest}).
+
+\emph{The proof.} Two steps are new: from sequences to a table of transition probabilities (Section~\ref{s:space}), and from the order of noes to the complex numbers (Section~\ref{s:order}). What lies between them was done in \cite{He1,He2,He3}, where the table was given, on a Hermitian space, on a projective plane, or on a set with a condition of single exclusion. We use \cite[Theorem~3]{He3} for the geometry, \cite[Theorems~1 and~3]{He2} for dimension three, and \cite[Theorem~1 and Remark~3.6]{He1} for the scalars in every dimension. The nearest earlier result of that work is \cite[Theorem~9]{He2}, on test spaces with a family of weights that is closed under conditioning. There the tests and their outcomes are given, and nothing singles out $\C$.
+
+\emph{What is not covered.} The questions are ideal: put again at once, a question gets the same answer. Kinematics is what can be said about questions, answers and states. We say nothing about dynamics, nor about why a question gets the answer that it gets.
+
+Section~\ref{s:setting} contains the definitions and the results. Sections~\ref{s:space} and~\ref{s:order} prove the main theorem, and Section~\ref{s:alone} treats partners and the qubit. Section~\ref{s:rest} reads off the rest of the kinematics, with mixtures and composite systems. Section~\ref{s:needed} shows that each assumption is needed, and Section~\ref{s:prior} relates the results to earlier work.
+
+\section{Setting and results}\label{s:setting}
+
+\subsection{Sequences and states}
+Let there be a set of \emph{answers} with a map $Q\mapsto Q'$ such that $Q''=Q\ne Q'$. The pair $\{Q,Q'\}$ is a \emph{question}, and $Q'$ is the \emph{no} to $Q$. A \emph{sequence} $w=Q_1\cdots Q_n$ is a finite list of answers; $\emptyset$ is the empty one, and $wv$ is $w$ followed by $v$. Let $P(w)$ be the probability that the questions of $w$, if they are put in this order, get these answers. So $P$ is a map from the sequences to $[0,1]$ with $P(\emptyset)=1$, and we assume that
+\begin{equation}\label{e:given}
+P(wQ)+P(wQ')=P(w),\qquad P(wQQ')=0
+\end{equation}
+for all $w$ and $Q$. The former says that a question gets one of its two answers, and that answers do not depend on what is asked later. The latter makes $Q$ the answer to a question and not the toss of a coin: put again at once, the question gets the same answer.
+
+Two sequences $w$ and $\tilde w$ with $P(w)>0$ and $P(\tilde w)>0$ \emph{leave the same state} if $P(wv)/P(w)=P(\tilde wv)/P(\tilde w)$ for every sequence $v$. The state that $w$ leaves is written $[w]$, and $[\emptyset]$ is the \emph{own state} of the observer. For a state $x=[w]$ put $p(x,Q)=P(wQ)/P(w)$ and, if this is not $0$, $xQ=[wQ]$; both depend on $x$ and $Q$ alone. The answer $Q$ is \emph{certain} in $x$ if $p(x,Q)=1$ and \emph{possible} in $x$ if $p(x,Q)>0$. The question $\{Q,Q'\}$ is \emph{open} in $x$ if both answers are possible in $x$. A sequence is possible in $x$ if its answers are, one after the other, and it then \emph{leads} $x$ to the state that it leaves. Two answers $Q$ and $R$ are \emph{the same} if $P(uQv)=P(uRv)$ for all $u$ and $v$, and two questions are the same if their answers, suitably named, are.
+
+\subsection{The assumptions}\label{s:assume}
+\begin{itemize}
+\item[(1)] \emph{Chain law.} If $P(wQ'R)=0$ for every sequence $w$, then $P(wQR)=P(wR)$ for every $w$.
+\item[(2)] \emph{Every state can be asked for.} For every state $x$ there is an answer, again written $x$, that is certain in $x$ and in no other state.
+\item[(3)] \emph{Order.} Nothing stands alone, and some excursion $y'z'b'$ is turned round by no excursion.
+\end{itemize}
+In the example of the box, $Q$ says that the ball is in the box and $R$ that it is in the left half. By (2) the number $p(x,y)$ is defined for two states: it is the probability of a yes to $y$ in the state $x$. If several answers can serve for $y$, it does not matter which is taken, by Lemma~\ref{l:table}(e). We say that $x$ \emph{excludes} $y$, and write $x\perp y$, if $p(x,y)=0$. This relation will turn out to be symmetric. The words in (3) have the following meaning.
+
+\emph{Partners.} Two questions have \emph{no order} if $P(uABv)=P(uBAv)$ for all sequences $u$, $v$, every answer $A$ to the one and every answer $B$ to the other. A question $\{R,R'\}$ is a \emph{partner} of $\{Q,Q'\}$ if the two are different and have no order and if, with their answers suitably named, there is a state $x$ in which both are open and \emph{agree}: $R$ is certain in $xQ$, and $R'$ is certain in $xQ'$. \emph{Nothing stands alone} means that some question is open in some state and that every such question has a partner.
+
+\emph{Excursions.} Let $a$, $b$ and $c$ be states that exclude one another. A state is \emph{between} $a$ and $b$ if it excludes every state that excludes $a$ and $b$. An \emph{excursion} is a sequence $y_1'\cdots y_k'b'$ of noes, $k\ge0$, with $y_1,\dots,y_k$ between $a$ and $b$, that is possible in $a$. It leads $a$ back to $a$, and it leads every state between $a$ and $c$ to a state between $a$ and $c$, but perhaps to another one (Section~\ref{s:order}). An excursion $L$ \emph{turns the excursion $y'z'b'$ round} if, from every state between $a$ and $c$, the sequences
+\begin{equation}\label{e:turn}
+L\,y'z'b'\qquad\text{and}\qquad z'y'b'\,L
+\end{equation}
+lead to the same state. The other half of (3) says that for some $a$, $b$, $c$ and some excursion $y'z'b'$ no $L$ does this.
+
+In the interferometer of the introduction, $a$ and $b$ are two polarizations in one arm, and $c$ is a state in the other arm. A polarizer that absorbs the polarization $y$ asks for $y$, and the answer is no if nothing is absorbed. The noes leave $c$ alone, and an excursion brings $a$ back to itself. So nothing can be seen of it in $a$. It shows only in how $a$ now stands to $c$.
+
+\subsection{Results}
+\begin{theorem}\label{t:main}
+The assumptions {\rm(1)}, {\rm(2)} and {\rm(3)} hold if and only if there are a complex Hilbert space $H$ of dimension at least three, finite or infinite, a unit vector $e\in H$ and for every answer $Q$ an orthogonal projection $\op Q$ of $H$, with $\op Q'=1-\op Q$, such that
+\begin{itemize}
+\item[(i)] $P(Q_1\cdots Q_n)=\|\op Q_n\cdots\op Q_1e\|^2$ for every sequence;
+\item[(ii)] the rays of the vectors $\op Q_n\cdots\op Q_1e\ne0$ are dense among the rays of $H$, and for each of them the projection on it belongs to an answer.
+\end{itemize}
+Then $H$, $e$ and the projections are unique up to a unitary or antiunitary map.
+\end{theorem}
+
+So the states are the rays in (ii). In the state $\lin v$ with $\|v\|=1$ the answer $Q$ has the probability $\|\op Qv\|^2$, and it leaves the state $\lin{\op Qv}$. This is the Born rule together with L\"uders' rule \cite{Lu}. The states need not be all rays. If $H=\C^3$, $e=(1,0,0)$ and the answers are the projections on the subspaces spanned by vectors with entries in $\Q(i)$, then there are countably many questions, and all probabilities are rational.
+
+Theorem~\ref{t:main} is put together from two theorems. An answer is called trivial if it is certain in every state or in none.
+
+\begin{theorem}\label{t:space}
+Let {\rm(1)} and {\rm(2)} hold.
+\begin{itemize}
+\item[(a)] If three states exclude one another, there are two cases. Either there are a Hilbert space $H$ over $K\in\{\R,\C,\HH\}$ of dimension at least three, a unit vector $e$ and projections $\op Q$ with $\op Q'=1-\op Q$, such that the states are a dense set of rays of $H$ and $P(Q_1\cdots Q_n)=\|\op Q_n\cdots\op Q_1e\|^2$. Or the states are the points of a dense subplane of the octonion plane $\Oc P^2$, closed under joins, meets and orthogonality, every answer is a point, a line or trivial, and $p$ is the standard transition probability \cite[Proposition~3.1]{He2}.
+\item[(b)] If no three states exclude one another, there is only the own state, or the states come in pairs: every state $y$ excludes exactly one state $y^*$, and $p(x,y)+p(x,y^*)=1$. Apart from this, and from $p(x,y)=1$ exactly for $x=y$, the numbers $p(x,y)$ are arbitrary.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}\label{t:order}
+Let {\rm(1)} and {\rm(2)} hold, and let three states exclude one another. Then some excursion $y'z'b'$ is turned round by no excursion if and only if the states are rays of a complex Hilbert space. More precisely, in the cases of Theorem~{\rm\ref{t:space}(a)} the following holds for all excursions $y'z'b'$ and $z'y'b'$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & do they lead to different states? & does an excursion turn them round?\\\midrule
+$\R$ & never & always\\
+$\C$ & in some cases & in none of these cases\\
+$\HH$, $\Oc$ & in some cases & always\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The condition on three states has a plain meaning.
+
+\begin{proposition}\label{p:partner}
+Let {\rm(1)} and {\rm(2)} hold. The following statements are equivalent.
+\begin{itemize}
+\item[(i)] Some question has a partner.
+\item[(ii)] Nothing stands alone.
+\item[(iii)] Some answer does not wipe out what came before: more than one state can be left by it, and the opposite answer is possible in some state.
+\item[(iv)] Three states exclude one another.
+\end{itemize}
+\end{proposition}
+
+Statement (iii) is the superposition that survives an answer: if $a$, $b$, $c$ exclude one another, the no to $b$ leaves a superposition of $a$ and $c$ as it was. Where nothing has a partner every answer wipes out what came before, and the word superposition says nothing.
+
+\begin{proposition}\label{p:qubit}
+Let {\rm(1)} and {\rm(2)} hold, and let some questions form a \emph{qubit}: each of them is open in some state, at least two of them are different, and the probability $p(x,Z)$ of an answer $Z$ to one of them, in a state $x$ in which an answer $Y$ to one of them is certain, depends on $Y$ and $Z$ alone. Write $p(Y,Z)$ for it.
+\begin{itemize}
+\item[(a)] If one of these questions has no partner, the states come in pairs, and $p$ is arbitrary as in Theorem~{\rm\ref{t:space}(b)}.
+\item[(b)] If one of them has a partner, there are unit vectors $n_Y$ in a real Hilbert space, with $n_{Y'}=-n_Y$, such that
+\[p(Y,Z)=\tfrac12(1+n_Y\cdot n_Z)=\cos^2(\theta/2),\]
+where $\theta$ is the angle between $n_Y$ and $n_Z$.
+\item[(c)] If some question, open in some state, has no order with any of them, then it is a partner of each of them. So {\rm(b)} holds.
+\end{itemize}
+\end{proposition}
+
+No correlation is assumed in (c). If a question elsewhere is indifferent to the order, there are states in which its answer tells the answer here.
+
+\begin{corollary}\label{c:general}
+Let {\rm(1)}, {\rm(2)} and {\rm(3)} hold. If $P(uQ'v)=0$, then $P(uQv)=P(uv)$, for all sequences $u$ and $v$.
+\end{corollary}
+
+The chain law is the case in which $v$ excludes $Q'$ whatever came before. The corollary says that this case is enough.
+
+\section{From sequences to a space}\label{s:space}
+
+For an answer $Q$ let $S_Q$ be the set of the states in which $Q$ is certain.
+
+\begin{lemma}\label{l:table}
+Let {\rm(1)} and {\rm(2)} hold, let $Q$ and $R$ be answers and $x$, $y$ states.
+\begin{itemize}
+\item[(a)] If $p(x,Q)>0$, then $xQ\in S_Q$. In particular $xy=y$ if $p(x,y)>0$.
+\item[(b)] If $t\in S_Q$ and $r\in S_{Q'}$, then $p(r,t)=p(t,r)=0$. In particular $x\perp y$ if and only if $y\perp x$.
+\item[(c)] If $p(x,Q)>0$, then $p(x,y)=p(x,Q)\,p(xQ,y)$ for every $y\in S_Q$. In particular $p(x,xQ)=p(x,Q)$, and $xQ=x$ if $x\in S_Q$.
+\item[(d)] $S_{Q'}$ is the set of the states that exclude every state of $S_Q$.
+\item[(e)] If $S_Q=S_R$, then $Q$ and $R$ are the same.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) $P(wQQ')=0$, and $S_y=\{y\}$ by (2).
+
+(b) After the answer $t$ the state is $t$, by (a), and $Q'$ is not possible in $t$. So $t$ is never followed by $Q'$, and (1), for the question $\{t,t'\}$, gives $P(wt'Q')=P(wQ')$ for every $w$. For $r=[w]$ this says $p(r,t')\ge p(r,Q')=1$, so $p(r,t)=0$. Exchange $Q$ and $Q'$ for $p(t,r)=0$. If $p(x,y)=0$, then $x\in S_{y'}$ and $y\in S_y$.
+
+(c) After $Q'$ the state is in $S_{Q'}$ and excludes $y$, by (a) and (b). So $Q'$ is never followed by $y$, and (1) gives $P(wQy)=P(wy)$, which is the formula. With $y=xQ$ it gives $p(x,xQ)=p(x,Q)$. If $x\in S_Q$, then $y=x$ gives $p(xQ,x)=1$, and $xQ=x$ by (2).
+
+(d) One half is (b). If $x\notin S_{Q'}$, then $p(x,Q)>0$, $xQ\in S_Q$, and $x$ does not exclude $xQ$, by (c).
+
+(e) By (d), $S_{Q'}=S_{R'}$. If $x$ is in this set, neither $Q$ nor $R$ is possible in $x$. Otherwise (c) for $Q$ with $y=xR\in S_R=S_Q$ gives
+\[p(x,R)=p(x,xR)=p(x,Q)\,p(xQ,xR)\le p(x,Q),\]
+and in the same way $p(x,Q)\le p(x,R)$. So the two are equal and $p(xQ,xR)=1$, that is, $xQ=xR$.
+\end{proof}
+
+Let $x\ne b$ be states and let $z=xb'$ be what the no to $b$ leaves of $x$; it exists, since $b$ is not certain in $x$. Part (c) with $b'$ in the place of $Q$ says that
+\begin{equation}\label{e:R}
+z\perp b,\qquad p(x,z)=1-p(x,b)>0,\qquad p(x,y)=p(x,z)\,p(z,y)\quad\text{for every }y\perp b.
+\end{equation}
+This is the condition of single exclusion of \cite[Theorem~3]{He3}. There the table $p$ was given and the condition was assumed. Here both come from sequences.
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:space}}]
+\emph{The geometry.} Let three states exclude one another. By Lemma~\ref{l:table}, $p(x,x)=1$ and the zeros of $p$ are symmetric. Every state is reached from the own state by steps from $x$ to $xQ$, and $p(x,xQ)=p(x,Q)>0$. Together with \eqref{e:R} and the three states these are the hypotheses of \cite[Theorem~3]{He3}. So the states with $\perp$ are an orthogeometry, whose planes are orthocomplemented projective planes; the line through two states consists of the states that exclude every state that excludes both. Let $E$ be such a plane, $l$ a line of $E$, and $a$ the state of $E$ that excludes $l$. Put $p(x,l)=1-p(x,a)$ for $x\in E$. If $x\ne a$, then by \eqref{e:R} the state $xa'$ excludes $a$ and every state that excludes $x$ and $a$; so it is the point in which the line through $x$ and $a$ meets $l$. Now \eqref{e:R}, with $a$ in the place of $b$, is the chain law for $l$. Since $p(x,y)=1$ only for $x=y$, $p$ is a transition probability on $E$ in the sense of \cite[Definition~2.1]{He2}. By \cite[Theorem~1]{He2}, $E$ is isomorphic to a subplane of $\R P^2$, $\C P^2$, $\HH P^2$ or $\Oc P^2$ that is closed under joins, meets and orthogonality, with the restriction of the standard transition probability; and by \cite[Theorem~3 and Lemma~B.7]{He2} it is the plane over a dense subring $C$ of $\R$, $\C$, $\HH$ or $\Oc$.
+
+\emph{The scalars.} If $C$ is not associative, $E$ is not Desarguesian, so it contains all states; this is the octonion plane. In all other cases the states are the rays of an anisotropic Hermitian space $V$ of dimension at least three over a division ring $D$, with $\perp$ given by the form. If there is only one plane, this is \cite[Theorem~3(a)]{He2}. If there are more, then \eqref{e:R} yields four states that exclude one another, and it is \cite[Theorem~2.7]{PV}. Let $M$ be a subspace with $V=M\oplus M^\perp$, let $x=\lin v$ be a ray not in $M^\perp$, let $v_M$ be the component of $v$ in $M$ and $x_M=\lin{v_M}$, and put $p(x,M)=p(x,x_M)$. If $x$ is not in $M$, then $b=\lin{v-v_M}$ is a state that excludes $M$, and $xb'=x_M$, as this is the state on the line through $x$ and $b$ that excludes $b$. So \eqref{e:R} gives $p(x,y)=p(x,M)\,p(x_M,y)$ for all rays $y$ in $M$, and $p(x,M)+p(x,M^\perp)=1$. Hence $p$ has the properties that \cite[Theorem~1 and Remark~3.6]{He1} asks for, and $D$ is isomorphic to a dense subring of some $K\in\{\R,\C,\HH\}$. After multiplication of the form by a constant, $V$ is a dense subset of a Hilbert space $H$ over $K$, its form is the inner product, and $p(\lin u,\lin v)=|\lin{u,v}|^2$ for vectors $u,v\in H$ of length $1$ on these rays. We regard $D$ as a subring of $K$; it is closed under conjugation.
+
+\emph{The answers.} Let $Q$ be an answer. By Lemma~\ref{l:table}(d), each of $S_Q$ and $S_{Q'}$ consists of the states that exclude all of the other. In the octonion plane $S_Q$ is therefore empty, a point, a line or everything, and Lemma~\ref{l:table}(c) gives $p(x,Q)=p(x,xQ)$. In the other cases $S_Q$ is the set of rays of a subspace $M$ of $V$, and $S_{Q'}$ that of $M^\perp$. Let $x=\lin v\notin S_{Q'}$ and $xQ=\lin m$. By Lemma~\ref{l:table}(c) the functionals $\lin{v,\cdot}$ and $\lin{m,\cdot}$ have the same zeros on $M$, and the latter is not zero there, as $m\in M$. So $v-m\lambda\in M^\perp$ for some $\lambda\in D$. Hence $V=M\oplus M^\perp$, $xQ$ is the ray of the component $v_M$, and $p(x,Q)=p(x,xQ)=\|v_M\|^2/\|v\|^2$. Let $\op Q$ be the projection of $H$ on the closure of the subspace spanned by $M$. Then $\op Qv=v_M$ for $v\in V$, and $\op Q+\op Q'=1$, because this holds on $V$. The product of the numbers $p(x,Q)$ along a sequence is the formula for $P$, with a unit vector $e$ on the ray of the own state.
+
+\emph{Pairs.} Let no three states exclude one another, and let there be more than one state. By \eqref{e:R} every state is excluded by some state. If different states $z_1$ and $z_2$ both excluded $y$, then by \eqref{e:R} $z_1z_2'$ would exclude $z_2$ and $y$, and there would be three. So there is exactly one state $y^*$, and $p(x,y)+p(x,y^*)=1$ for $x\neq y$ by \eqref{e:R} and for $x=y$ by Lemma~\ref{l:table}. Conversely, let $X$ be a set of more than two elements with an involution $y\mapsto y^*$ without fixed points, let $p(x,y)\in[0,1]$ satisfy $p(x,y)+p(x,y^*)=1$ with $p(x,y)=1$ exactly for $x=y$, and let $e\in X$. Take the elements of $X$ as answers, with $y'=y^*$, and $P(y_1\cdots y_n)=p(e,y_1)\,p(y_1,y_2)\cdots p(y_{n-1},y_n)$. All elements are states, and (2) holds. If $y^*$ is never followed by $r$, then $p(y^*,r)=0$ and $r=y$; so (1) holds.
+\end{proof}
+
+\section{Order and the complex numbers}\label{s:order}
+
+An excursion multiplies one arm of a superposition by a number and leaves the other as it is. The proof of Theorem~\ref{t:order} compares these numbers. Only the octonion plane needs coordinates.
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:order}}]
+Let $a$, $b$ and $c$ exclude one another.
+
+\emph{$\R$, $\C$ and $\HH$.} Let the states be the rays of $V\subseteq H$ over $D\subseteq K$ as in the proof of Theorem~\ref{t:space}, and write $a$, $b$, $c$ also for vectors of $V$ on these rays. The states between $a$ and $b$ are the rays of $aD+bD$, those between $a$ and $c$ the rays of $aD+cD$. The no to a state between $a$ and $b$ is a projection that leaves $c$ as it is and maps $aD+bD$ into itself. So an excursion $L$ takes $c$ to $c$ and $a$ to $a\lambda$ with some $\lambda=\lambda(L)\in D$, $\lambda\ne0$. We call $\lambda(L)$ the \emph{amplitude} of $L$. Since projections are linear, $L$ takes $a+c\tau$ to $a\lambda+c\tau$, that is,
+\begin{equation}\label{e:amp}
+L\ \text{leads}\ \lin{a+c\tau}\ \text{to}\ \lin{a+c\,\tau\lambda(L)^{-1}}\qquad(\tau\in D).
+\end{equation}
+If $L$ is followed by $N$, the amplitude is $\lambda(N)\lambda(L)$. The amplitude of $z'y'b'$ is the conjugate of that of $y'z'b'$, because
+\[\lin{a,\op y'\op z'a}=\conj{\lin{a,\op z'\op y'a}}\]
+and $b'$ only takes the component along $a$. So $L$ turns $N=y'z'b'$ round if and only if
+\begin{equation}\label{e:round}
+\lambda(N)\,\lambda(L)=\lambda(L)\,\conj{\lambda(N)}.
+\end{equation}
+
+Which amplitudes occur? Let $\mu\in D$, $\mu\ne0$, and put $\kappa=(\mu-1)\|a\|^2/\|b\|^2$, which is in $D$. Let $y$ and $z$ be the states between $a$ and $b$ that exclude $a+b\kappa$ and $a+b$. Then $y'$ takes $a$ to $a+b\kappa$, $z'$ takes this to $(a+b)\mu$, and $b'$ takes this to $a\mu$, each time up to a positive factor, since $\lin{a+b,a+b\kappa}=\|a\|^2+\|b\|^2\kappa=\|a\|^2\mu$. So every nonzero element of $D$ is, up to a positive factor, the amplitude of an excursion $y'z'b'$.
+
+Over $\R$ conjugation is trivial, $y'z'b'$ and $z'y'b'$ always lead to the same states, and $L=b'$ turns them round. Over $\C$ amplitudes commute, so \eqref{e:round} says that $\lambda(N)$ is real, and then $z'y'b'$ leads to the same states as $N$. As $D$ is dense in $\C$, some amplitudes are not real. Over $\HH$ let $\lambda=\lambda(N)$. If $\lambda$ is real, $b'$ turns $N$ round. If not, there is $\nu\in D$ with $\mu=\lambda\nu-\nu\lambda\ne0$, since $D$ is dense in $\HH$. As $\lambda+\conj\lambda$ and $\lambda\conj\lambda$ are real and $\lambda^2-(\lambda+\conj\lambda)\lambda+\lambda\conj\lambda=0$, we get $\lambda\mu=\mu\conj\lambda$. So an excursion whose amplitude is $\mu$, up to a positive factor, turns $N$ round. Both cases occur, since $D$ has elements that are not real.
+
+\emph{$\Oc$.} Now $a$, $b$, $c$ is a frame of an octonion plane. By \cite[Theorem~3 and Appendix~B]{He2} it has coordinates in an octonion algebra $C$ over a subfield $F$ of $\R$, with $C$ dense in $\Oc$, as follows. The points not on the line through $b$ and $c$ are the pairs $(s,t)\in C^2$, and $a=(0,0)$. The other lines are $s=k$, which contain $c$, and $t=sm+n$, which contain $b$ for $m=0$. The points between $a$ and $b$ are $b$ and the $(s,0)$, and $(s,0)$ excludes $(-(\gamma\bar s)^{-1},0)$ for $s\ne0$, with a positive $\gamma\in F$.
+
+Let $y\ne a$ be between $a$ and $b$, and let $(k,0)$ be the state between $a$ and $b$ that excludes $y$; so $k=0$ for $y=b$. The states that exclude $y$ are the points of the line $s=k$, and the no to $y$ leads a state $r$ to the point in which the line through $r$ and $y$ meets this line. Let $(k_1,0)$ and $(k_2,0)$ belong to $y$ and $z$ in this way, with $k_2\ne0$. The slopes of the lines give in turn $(0,t)\mapsto(k_1,t_1)\mapsto(k_2,t_2)\mapsto(0,t_2)$ under $y'z'b'$, where
+\[t_1=(1+\gamma|k_1|^2)\,t,\qquad t_2=(1+\gamma|k_2|^2)\,|k_2|^{-2}\,k_2(u\,t_1),\qquad u=\bar k_2(1+\gamma k_1\bar k_2)^{-1}.\]
+Let $B\subseteq C$ be a quaternion algebra that contains $k_1$ and $k_2$, and write $C=B\oplus B\ell$ with $h(g\ell)=(gh)\ell$ for $g,h\in B$. With $\rho=(1+\gamma|k_1|^2)(1+\gamma|k_2|^2)$ and
+\[w=(1+\gamma k_1\bar k_2)^{-1},\qquad\tilde w=(1+\gamma\bar k_2k_1)^{-1}\]
+we have $k_2u=|k_2|^2w$ and $uk_2=|k_2|^2\tilde w$. So $y'z'b'$ is the additive map
+\[t\mapsto\rho\,wt\quad(t\in B),\qquad g\ell\mapsto\rho\,(g\tilde w)\ell\quad(g\in B).\]
+This holds for $k_2=0$ as well. Exchanging $k_1$ and $k_2$ one finds for $z'y'b'$ the same with $\conj w$ and $\conj{\tilde w}$. Now let $q\in B$ be pure, not zero, and orthogonal to the imaginary parts of $k_1\bar k_2$ and $\bar k_2k_1$; there is one, because the pure elements of $B$ form a space of dimension three over $F$. Then $wq=q\conj w$ and $q\tilde w=\conj{\tilde w}q$. The excursion $L$ that belongs to $(q^{-1}-1)/\gamma$ and $1$ in the places of $k_1$ and $k_2$ has $u=q$. So it is $t\mapsto\sigma\,qt$ for all $t\in C$, with $\sigma>0$, and $g\ell\mapsto\sigma\,(gq)\ell$. Hence $L\,y'z'b'$ and $z'y'b'\,L$ both take $t\in B$ to $\rho\sigma\,wqt=\rho\sigma\,q\conj wt$ and $g\ell$ to $\rho\sigma\,(gq\tilde w)\ell=\rho\sigma\,(g\conj{\tilde w}q)\ell$. So $L$ turns $y'z'b'$ round. If $k_2=1$ and $k_1$ is not real, then $w\ne\conj w$, and $y'z'b'$ and $z'y'b'$ lead to different states.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:main}}]
+Let (1), (2) and (3) hold. Then three states exclude one another, and by Theorems~\ref{t:space} and~\ref{t:order} the states are a dense set of rays of a complex Hilbert space with (i). For a state $x$ the projection $\op x$ is the one on the ray $x$, since $S_x=\{x\}$. So (ii) holds.
+
+Conversely, let $H$, $e$ and the projections be given, with (i) and (ii). A sequence with $P(w)>0$ takes $e$ to a vector $v\ne0$, and what may follow depends on the ray of $v$ alone; different rays are told apart by the answers that (ii) provides. So the states are the rays in (ii), (2) holds, and $p$ of two states is $|\lin{u,v}|^2$ for unit vectors on them. If $P(wQ'R)=0$ for every $w$, then $\op R\op Q'$ vanishes on a set of vectors whose rays are dense. So $\op R\op Q'=0$ and $\op R=\op R\op Q$, and (1) holds. As the states are dense and $\dim H\ge3$, there are three states $x_1$, $x_2$, $x_3$ whose vectors are linearly independent. Then $r=x_2x_1'$ and $s=x_3x_1'$ are different states that exclude $x_1$, and by \eqref{e:R} $sr'$ excludes $r$ and $x_1$. So Theorem~\ref{t:space}(a) applies and gives a space over some $K$, or the octonion plane. This space and $H$ are completions of the set of states for the same metric $(1-p)^{1/2}$. So for states $a\perp b$ the points between $a$ and $b$ are the same in both. For the points $x,y$ of such a line the numbers $2p(x,y)-1$ are the inner products of unit vectors that span a real space of dimension $1+\dim_\R K$ (with $K=\Oc$ for the octonion plane). In $H$ this dimension is $3$. So $K=\C$, and (3) holds by Theorem~\ref{t:order} and Proposition~\ref{p:partner}, which is proved in Section~\ref{s:alone}.
+
+For the uniqueness let $H_1$, $e_1$ and $\op Q_1$ be another such system for the same $P$. Both spaces of rays are completions of the set of states for the metric $(1-p)^{1/2}$. So there is a bijection between them that keeps $p$, and by Wigner's theorem \cite{Ba} it comes from a unitary or antiunitary map $U$, which we can choose with $Ue=e_1$. A projection is determined by the numbers $\|\op Qv\|^2$ for unit vectors $v$ on a dense set of rays, and these are the $p(x,Q)$. So $\op Q_1=U\op QU^{-1}$.
+\end{proof}
+
+\begin{remark}[what (3) says in the laboratory]\label{r:lab}
+Let (1) and (2) hold, and let three states exclude one another. Then (3) says the same as two simpler statements together: some excursions $y'z'b'$ and $z'y'b'$ lead to different states, and two excursions can always be exchanged. By the proof the former excludes $\R$ and the latter excludes $\HH$ and $\Oc$. For the former, the phase of the amplitude $\lambda(y'z'b')$ over $\C$ is that of the cycle of projections from $a$ by way of two other states back to $a$. This is Pancharatnam's phase \cite{Pa}, half the solid angle of a triangle on the sphere of polarizations, and its sign depends on the sense in which the triangle is run through. The latter says that phases commute. Peres proposed to test this as a test of quaternionic quantum theory \cite{Pe}. Neutrons \cite{KGW} and photons \cite{Pr} have shown no effect of the order of two phase shifts.
+\end{remark}
+
+\section{Nothing stands alone}\label{s:alone}
+
+Two questions have no order when neither spoils an answer to the other.
+
+\begin{lemma}\label{l:noorder}
+Let {\rm(1)} and {\rm(2)} hold.
+\begin{itemize}
+\item[(a)] Two questions have no order if and only if, for every answer $A$ to the one and $B$ to the other, $A$ is certain in $xAB$ and $B$ is certain in $xBA$, for all states $x$ in which these sequences are possible.
+\item[(b)] If $S_R\subseteq S_Q$, then the questions of $Q$ and $R$ have no order.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) If they have no order, then $P(uABA')=P(uBAA')=0$. Conversely, let $AB$ be possible in $x$ and lead to $r$. By assumption $r\in S_A\cap S_B$. Let $\pi=p(x,A)\,p(xA,B)$ be its probability. For $y\in S_A\cap S_B$, Lemma~\ref{l:table}(c), used twice, gives $p(x,y)=\pi\,p(r,y)$. So $p(x,r)=\pi>0$. By Lemma~\ref{l:table}(b) and~(c), $B$ is possible in $x$, and $p(xB,r)>0$, so $A$ is possible in $xB$. Let $BA$ lead $x$ to $\tilde r$ with probability $\tilde\pi$. Then $\tilde r\in S_A\cap S_B$ and $p(x,y)=\tilde\pi\,p(\tilde r,y)$ for the same $y$. With $y=r$ and $y=\tilde r$ we get $\pi=\tilde\pi\,p(\tilde r,r)$ and $\tilde\pi=\pi\,p(r,\tilde r)$. So $\pi=\tilde\pi$, $p(r,\tilde r)=1$ and $r=\tilde r$. The same holds with $AB$ and $BA$ exchanged.
+
+(b) By Lemma~\ref{l:table}(d), $S_{Q'}\subseteq S_{R'}$. So $Q$ is certain wherever $R$ is, and $R'$ wherever $Q'$ is. As a question whose answer is certain changes nothing, by Lemma~\ref{l:table}(c), the condition in (a) is clear except for $QR'$ and $R'Q$. Let $QR'$ lead $x$ to $r$. For $y\in S_{Q'}\subseteq S_{R'}$ we have $0=p(xQ,y)=p(xQ,R')\,p(r,y)$, so $r$ excludes $S_{Q'}$ and is in $S_Q$. Let $R'Q$ lead $x$ to $r$. For $y\in S_R\subseteq S_Q$ we have $0=p(xR',y)=p(xR',Q)\,p(r,y)$, so $r$ excludes $S_R$ and is in $S_{R'}$. Now (a) applies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~{\rm\ref{p:partner}}]
+(i)$\Rightarrow$(iv). Let the questions of $Q$ and $R$ be partners, open in $x$ and agreeing there. Then $t=xQ$ is in $S_Q\cap S_R$ and $s=xQ'$ in $S_{Q'}\cap S_{R'}$. As the questions are different, $S_Q\ne S_R$ by Lemma~\ref{l:table}(e). If some $r\in S_Q$ is not in $S_R$, then $rR'$ is in $S_{R'}$ and, by Lemma~\ref{l:noorder}(a), still in $S_Q$. So $t$, $rR'$ and $s$ exclude one another by Lemma~\ref{l:table}(b). If some $r\in S_R$ is not in $S_Q$, take $rQ'$ in the same way.
+
+(iv)$\Rightarrow$(iii). If $a$, $b$ and $c$ exclude one another, the answer $b'$ can leave $a$ and $c$, and $b$ is possible in $b$.
+
+(iii)$\Rightarrow$(iv). Let $t\ne r$ be in $S_Q$ and $s\in S_{Q'}$. By \eqref{e:R} the state $rt'$ excludes $t$, and it excludes $s$, since $r$ and $t$ do. So $t$, $rt'$ and $s$ exclude one another.
+
+(iv)$\Rightarrow$(ii). There is more than one state, so some question is open in the own state, by Lemma~\ref{l:table}(c). By Theorem~\ref{t:space}(a) every state is excluded by more than one state. Let the question of $Q$ be open in $x$, and let $t=xQ$ and $s=xQ'$. By Lemma~\ref{l:table}(d), $S_Q$ and $S_{Q'}$ are not both single states, as then $t$ would be excluded by $s$ alone. Let $S_Q$ have more than one element; otherwise exchange $Q$ and $Q'$. Then the question of $t$ is a partner of that of $Q$. It is different, as $S_t=\{t\}$ is neither $S_Q$ nor $S_{Q'}$. It has no order with it by Lemma~\ref{l:noorder}(b). It is open in $x$, as $p(x,t)=p(x,Q)$. And $t$ is certain in $xQ=t$, while $t'$ is certain in $xQ'=s$.
+
+(ii)$\Rightarrow$(i) is clear.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~{\rm\ref{p:qubit}}]
+(a) If one of the questions has no partner, something stands alone, and by Proposition~\ref{p:partner} no three states exclude one another. As a question is open, there is more than one state.
+
+(b) By Proposition~\ref{p:partner} three states exclude one another, and Theorem~\ref{t:space}(a) applies. Consider the octonion plane. One of the answers to every question of the qubit is then a line. Two of these lines, $S_Y$ and $S_Z$, meet in a state. There $Z$ is certain, so $p(Y,Z)=1$ and $S_Y\subseteq S_Z$. So all lines are the same, against the assumption that two questions are different. Hence the answers are projections, and we omit the hats. Since $\|Zv\|^2=p(Y,Z)\|v\|^2$ on a dense set of vectors $v$ in the range of $Y$, and in the same way for $Y'$,
+\begin{equation}\label{e:YZY}
+YZY=p(Y,Z)\,Y,\qquad Y'ZY'=p(Y',Z)\,Y'.
+\end{equation}
+Then $p(Y,Z)\,ZYZ=ZYZYZ=p(Z,Y)\,ZYZ$, and $ZYZ=p(Z,Y)Z$ vanishes only if $YZ=0$, when both numbers are $0$. So $p(Y,Z)=p(Z,Y)$, and hence $p(Y',Z)=1-p(Y,Z)$. Put $s_Y=2Y-1$ and $c(Y,Z)=2p(Y,Z)-1$. By \eqref{e:YZY} the parts of $s_Ys_Z+s_Zs_Y$ on the range of $Y$ and on that of $Y'$ are $2c(Y,Z)$, and the parts between the two ranges cancel. So $s_Ys_Z+s_Zs_Y=2c(Y,Z)$, and for real numbers $\alpha_Y$, finitely many of them not zero,
+\[\sum_{Y,Z}\alpha_Y\alpha_Z\,c(Y,Z)=\Bigl(\sum_Y\alpha_Ys_Y\Bigr)^2\ge0.\]
+As $c(Y,Y)=1$ and $c(Y,Y')=-1$, the numbers $c(Y,Z)$ are the inner products of unit vectors $n_Y$ with $n_{Y'}=-n_Y$.
+
+(c) Let $\{E,E'\}$ be this question. Suppose that no three states exclude one another. Then the $S_Y$ are single states. If $E$ is possible in the state $y$ of $S_Y$, then $yE\in S_Y$ by Lemma~\ref{l:noorder}(a), so $yE=y$; the same holds for $E'$. So $E$ is not open in $y$, and $y$ is in $S_E$ or in $S_{E'}$, which are single states too. So every question of the qubit is the question of $E$, and all are the same. This is false, so Theorem~\ref{t:space}(a) applies, and as in (b) the answers are projections. By Lemma~\ref{l:noorder}(a), $E$ commutes with all $Y$.
+
+Let $Y$ and $Z$ belong to different questions of the qubit. If they commuted, $YZ=YZY=p(Y,Z)Y$ would be a projection, and $p(Y,Z)$ would be $0$ or $1$; as $p$ is symmetric, $Y$ would be $Z'$ or $Z$. So $Y$ and $Z$ do not commute, and the question of $E$ is not that of $Y$. If $YE=0$, the range of $E$ lies in that of $Y'$, $Z$ maps it into itself, and by \eqref{e:YZY} $Z$ is the number $p(Y',Z)$ on it; again this number is $0$ or $1$ and the questions are the same. So $YE\ne0$, and in the same way $Y'E'\ne0$. As the states are dense, there are states $t=\lin u$ in $S_Y\cap S_E$ and $s=\lin v$ in $S_{Y'}\cap S_{E'}$, with $u,v\in V$. In the state $\lin{u+v}$ the questions of $Y$ and $E$ are open, and they agree: after $Y$ the state is $t$, after $Y'$ it is $s$. So the question of $E$ is a partner of that of $Y$.
+\end{proof}
+
+\begin{remark}\label{r:ball}
+What tells a qubit its law need not be another system. On $\C^4$ let $s_1,\dots,s_5$ be reflections any two of which anticommute. The projections $\frac12(1+\sum_in_is_i)$ with $\sum_in_i^2=1$ form a qubit in the sense of Proposition~\ref{p:qubit}, whose unit vectors fill the sphere of a space of dimension five. Each of its questions has a partner, but only the trivial question has no order with all of them. If all questions here form a qubit, and here and elsewhere are related as in Proposition~\ref{p:systems}, the dimension is three. Condition \eqref{e:YZY}, by which a qubit is defined, is also the one that Knill and Laflamme gave for quantum codes \cite{KL}: asking $Z$ tells nothing about which state of $S_Y$ was given.
+\end{remark}
+
+\section{The rest of the kinematics}\label{s:rest}
+
+In this section (1)--(3) hold, and $H$, $e$ and the projections are those of Theorem~\ref{t:main}.
+
+\begin{proof}[Proof of Corollary~{\rm\ref{c:general}}]
+Let $U$ and $V$ be the products of projections for $u$ and $v$. If $V\op Q'Ue=0$, then $V\op QUe=VUe$.
+\end{proof}
+
+The corollary makes exact, for questions, a principle proposed by the author in \cite[pp.~48--49]{He16}: what is knowable cannot be changed, and what is changeable cannot be known. If only one answer is possible between $u$ and $v$, it can be known without asking, and asking changes nothing. If asking changes something, that is, if $P(uQv)+P(uQ'v)\ne P(uv)$, then both answers are possible, and the answer cannot be known without asking.
+
+\emph{Interference.} Let $v$ end with the yes to a state, and let $\alpha$ and $\beta$ be the amplitudes with which $uQv$ and $uQ'v$ take $e$ to a unit vector on this ray. Then
+\[P(uQv)=|\alpha|^2,\qquad P(uQ'v)=|\beta|^2,\qquad P(uv)=|\alpha+\beta|^2.\]
+Amplitudes add because $\op Q+\op Q'=1$. The assumption (1) concerns the case $\beta=0$, in which nothing interferes. With (2) and (3), this case fixes how everything else does.
+
+\emph{Mixtures.} If the question of $Q$ is put between $u$ and $v$ and the answer is not known, then $u$ and $v$ have the probability $P(uQv)+P(uQ'v)$. This is given by the density operator $\op Q\varrho\op Q+\op Q'\varrho\op Q'$, where $\varrho$ is the operator before the question. So (2) does not exclude mixtures. It says that they come from something that is not known, or, as we now see, from something that is elsewhere.
+
+\emph{Systems.} Say that there are \emph{no gaps} if every projection of $H$ belongs to an answer.
+
+\begin{proposition}\label{p:systems}
+Let there be no gaps. Let two sets of questions, \emph{here} and \emph{elsewhere}, be such that each consists of all questions that have no order with any question of the other, and let only the trivial question be in both. If $H$ has finite dimension, then $H=H_1\otimes H_2$ such that the answers here are the projections $M\otimes1$ and those elsewhere the projections $1\otimes N$. In the own state the probabilities of sequences of answers here are given by a density operator on $H_1$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{l:noorder}(a) two questions have no order if and only if each projection of the one maps the range of each projection of the other into itself, that is, if the projections commute. So the projections here are all those that commute with every projection elsewhere, and conversely. They are the projections of two algebras of operators, each the commutant of the other, and the common part of the two is $\C$. In finite dimension such algebras are $B(H_1)\otimes1$ and $1\otimes B(H_2)$. The density operator is the partial trace of the projection on $e$.
+\end{proof}
+
+So a second system is not put in. It is the part of the questions that has no order with the questions here. In infinite dimension the same proof gives two factors, each the commutant of the other, and these need not come from a tensor product.
+
+\emph{The source of the chain law.} Suppose we knew only that a question makes no difference if its answer is settled by what came before: if $P(uQ')=0$, then $P(uQv)=P(uv)$ for every $v$. Let every question $\{Q,Q'\}$ here have a partner $\{\tilde Q,\tilde Q'\}$ elsewhere that agrees with it in the own state, as in a maximally entangled pair \cite{Wi}. Put at the start, $Q$ and $\tilde Q$ have the same probability and leave the same state, since they have no order and after each of them the other is certain. So in a sequence $w=Q_1\cdots Q_n$ here we can put $\tilde Q_1$ in the place of $Q_1$ and move it behind the others, then do the same with $Q_2$, and so on, until we have $\tilde w=\tilde Q_n\cdots\tilde Q_1$. What comes after here comes before there. If $Q'$ is never followed by $R$, then $P(\tilde R\tilde Q')=P(Q'R)=0$. So $\tilde Q$ is settled by what came before, and
+\[P(wQR)=P(\tilde R\tilde Q\tilde w)=P(\tilde R\tilde w)=P(wR).\]
+For such a system (1) need not be assumed. But a system may have nothing elsewhere, and therefore we assume it.
+
+\emph{Symmetries.} Let a permutation of the answers take $Q'$ to the no of the image of $Q$, and let it take states to states and keep all probabilities $p(x,Q)$. By the proof of uniqueness in Theorem~\ref{t:main} it comes from a unitary or antiunitary map of $H$. Since unitary maps carry every unit vector to every other, there is, up to names, exactly one $P$ without gaps for every dimension of $H$ from three on. No state is special, and nothing is left to choose.
+
+\section{Each assumption is needed}\label{s:needed}
+
+\emph{Without} (1). Let the questions be those for the rays of $\C^3$, and let probabilities and changes of state be as usual, with one exception: the no to $e_3$ also multiplies the component along $e_2$ by a number $\omega\ne1$ with $|\omega|=1$. This question, put again, still gets the same answer, and (2) holds. The question of $e_2$ is a partner of that of $e_3$, every other question still has a partner among those left unchanged, and the excursions between $e_1$ and $e_2$ are as before. So (3) holds. But $e_3$ is never followed by $e_1+e_2$, and yet asking for $e_3$ in the state $e_1+e_2$ lowers the probability of this state from $1$ to $\frac14|1+\omega|^2$. Here (1) excludes an answer that does more than it says.
+
+\emph{Without} (2). Let all projections of $\C^3$ be answers and $P(w)=\frac12\|We_1\|^2+\frac12\|We_2\|^2$, where $W$ is the product for $w$. Then (1) holds, and (3) holds for the states that can be asked for. But every answer that is certain in the own state is certain in $e_1$ as well.
+
+\emph{Without} (3). The spaces over $\R$ and $\HH$ and the octonion plane satisfy (1) and (2), and nothing stands alone in them. Pairs of states satisfy (1) and (2).
+
+If a question need not get the same answer when it is put again, tosses of a coin can be added to every example.
+
+\section{Relation to earlier work}\label{s:prior}
+
+\emph{The assumptions.} None of them is new by itself. Assumption (1) is the chain law of \cite{He1}, where its history is given. For sequences of measurements in probabilistic models Kleinmann calls changes of state with this property coherent, and finds them in many models that are not quantum \cite{Kl}. Assumption (2) is an axiom of MacLaren, used by Guz beside an orthomodular partially ordered set and a convex set of states \cite[(A3)(iii)]{Gz}. In Guz's setting Svetlichny derives the chain law from the absence of signals between commuting questions, and from the chain law the covering law \cite[\S5]{Sv}. This is the nearest to Lemma~\ref{l:table}. It begins with the partially ordered set and ends before the scalars. As a property of quantum theory, Corollary~\ref{c:general} is known: it is the regularity of Gudder's quantum measures \cite{Gu} and a step in the analysis of pre- and post-selection by Pusey and Leifer \cite{PL}. Behind (3) is Peres's test \cite{Pe}. We have not found a statement about the order of answers that tells $\C$ from $\R$, $\HH$ and $\Oc$ at once.
+
+\emph{From sequences to a formalism.} Sza\'nkowski et al.\ also take only the probabilities of sequences as given, and deduce a formalism with Hilbert spaces from them \cite{SL1,SL2}. What they put in are observed features of these probabilities, among them that only pairs of alternatives interfere and that independent systems factorize, and complex weights for pairs of sequences that express them. Rovelli describes what an observer knows of a system by the string of the answers obtained, which is close to our notion of a state; to arrive at the formalism he puts in a lattice of questions and probabilities given by unitary matrices \cite[\S III]{Ro}. Goyal, Knuth and Skilling attach a pair of real numbers to every sequence of outcomes, and obtain complex arithmetic from the ways in which sequences are combined \cite{GKS}; here only probabilities are attached. Tezzin begins, as we do, with a change of state that is not specified, and uses nine postulates in finite dimension \cite{Te}. Kummer considers filters in a row between a source and a detector and arrives at Jordan algebras \cite{Ku}. Miklavc obtains vectors from experimental procedures \cite{Mi}. Fivel starts from a symmetric table $p(x,y)$, with compactness, a sum rule and a law for mixtures \cite{Fi}.
+
+\emph{Reconstructions.} Reconstructions from operational axioms, such as \cite{Har,CDP,MM}, assume finite dimension and use composite systems and reversible transformations. Barnum, M\"uller and Ududec use single systems \cite{BMU}. They assume finite dimension, a convex set of states in which states decompose, a symmetry of all sets of distinguishable states, and no third-order interference. Besides classical systems, the theories that remain are those of Theorem~\ref{t:space} in finite dimension, with balls in the place of our pairs, and $\C$ is singled out by the observability of energy. Van de Wetering assumes a continuous sequential product on an ordered space of finite dimension and singles out $\C$ by composites \cite{vdW}. MacGregor tells the octonion plane from the other three by sequences of ideal tests \cite{MG}. Cabello derives the formalism from the principle that every correlation that is possible for ideal measurements is realized \cite{Ca}; ideal measurements are defined there by repeatability and by not disturbing what is compatible with them.
+
+\emph{The qubit.} Fiorentino and Weigert obtain the density operators of a qubit from its being part of a composite system, with the Hilbert space and the tensor product given \cite{FW}. In Proposition~\ref{p:qubit} neither is given, and what the qubit is part of need not be a composite.
+
+\section{Conclusion and open questions}\label{s:open}
+
+Quantum theory usually begins with a space. States are rays in it, questions are put to them, and other systems are joined by a product. Here it is the other way round. A state is what a sequence of answers leaves. The space is the form that the states of one observer take when nothing stands alone. That it is complex says that the order of two noes can matter for good. And another system is the part of the questions that has no order with the questions here.
+
+The chain law entered this work as a condition on the transition probabilities of a Hermitian space, and it fixed the scalars there \cite{He1}. On projective planes, where no scalars are given, it left the four classical kinds \cite{He2}. On tables of numbers, where no geometry is given, it left three cases for how alternatives combine, and the sum, up to a power, is one of them \cite{He3}. In this paper the table is gone as well. What remains is an observer who puts questions, and a law about questions that make no difference.
+
+The following is open. (i) Assumption (2) is the strong one. It says that states are pure and that each has a question of its own. It would be good to have in its place a statement about what can be learned from answers. (ii) Probabilities enter as numbers that add to one. By the trichotomy of \cite{He3} the addition can be weakened, and we do not know how little is enough for sequences. (iii) In infinite dimension the systems of Proposition~\ref{p:systems} are pairs of factors of any type. We do not know a condition on answers that singles out the tensor products. (iv) Questions that are not ideal, and assumptions that hold only approximately, are not treated. (v) There is no time here but the order of the questions. What happens to a state when no question is put is the matter of dynamics.
+
+\section*{Acknowledgements}
+I wish to thank Mihai Nadin for his interest in these ideas and his encouragement over the past twenty years.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding} The author received no funding for this work.
+
+\paragraph{Competing interests} The author has no relevant financial or non-financial interests to disclose.
+
+\paragraph{Data availability} Data sharing is not applicable to this article, as no datasets were generated or analysed.
+
+\paragraph{Code availability} The script \texttt{kinematics\_check.py} checks the lemmas, the formulas of Sections~\ref{s:order} to~\ref{s:rest} and the examples of Section~\ref{s:needed} in exact arithmetic; no proof depends on it. It accompanies the paper as an ancillary file and is in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-kinematics}.
+
+\paragraph{Use of AI tools} The author used Claude Opus 5.6 (Anthropic) throughout this work: to explore definitions, to draft and check proofs, to write and run the script, to search the literature, and to edit the text. The author checked the mathematics and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[Ba]{Ba} V.~Bargmann, \emph{Note on Wigner's theorem on symmetry operations}, J. Math. Phys. \textbf{5} (1964), 862--868. \href{https://doi.org/10.1063/1.1704188}{doi:10.1063/1.1704188}.
+\bibitem[BMU]{BMU} H.~Barnum, M.~P.~M\"uller and C.~Ududec, \emph{Higher-order interference and single-system postulates characterizing quantum theory}, New J. Phys. \textbf{16} (2014), 123029. \href{https://doi.org/10.1088/1367-2630/16/12/123029}{doi:10.1088/1367-2630/16/12/123029}.
+\bibitem[Ca]{Ca} A.~Cabello, \emph{Plenitude of ideal correlations explains quantum theory}, preprint (2026). \href{https://arxiv.org/abs/2611.21448}{arXiv:2611.21448}.
+\bibitem[CDP]{CDP} G.~Chiribella, G.~M.~D'Ariano and P.~Perinotti, \emph{Informational derivation of quantum theory}, Phys. Rev. A \textbf{84} (2011), 012311. \href{https://doi.org/10.1103/PhysRevA.84.012311}{doi:10.1103/PhysRevA.84.012311}.
+\bibitem[Fi]{Fi} D.~I.~Fivel, \emph{Derivation of the rules of quantum mechanics from information-theoretic axioms}, Found. Phys. \textbf{42} (2012), 291--318. \href{https://doi.org/10.1007/s10701-011-9603-y}{doi:10.1007/s10701-011-9603-y}.
+\bibitem[FW]{FW} V.~Fiorentino and S.~Weigert, \emph{Gleason's theorem for a qubit as part of a composite system}, Phys. Rev. A \textbf{113} (2026), 062221. \href{https://doi.org/10.1103/8dyw-6ktq}{doi:10.1103/8dyw-6ktq}.
+\bibitem[GKS]{GKS} P.~Goyal, K.~H.~Knuth and J.~Skilling, \emph{Origin of complex quantum amplitudes and Feynman's rules}, Phys. Rev. A \textbf{81} (2010), 022109. \href{https://doi.org/10.1103/PhysRevA.81.022109}{doi:10.1103/PhysRevA.81.022109}.
+\bibitem[Gu]{Gu} S.~Gudder, \emph{Quantum measure theory}, Math. Slovaca \textbf{60} (2010), 681--700. \href{https://doi.org/10.2478/s12175-010-0040-8}{doi:10.2478/s12175-010-0040-8}.
+\bibitem[Gz]{Gz} W.~Guz, \emph{Projection postulate and superposition principle in non-lattice quantum logics}, Ann. Inst. H. Poincar\'e Sect.~A \textbf{34} (1981), 373--389. \url{http://www.numdam.org/item?id=AIHPA_1981__34_4_373_0}.
+\bibitem[Har]{Har} L.~Hardy, \emph{Quantum theory from five reasonable axioms}, preprint (2001). \href{https://arxiv.org/abs/quant-ph/0101012}{arXiv:quant-ph/0101012v4}.
+\bibitem[He16]{He16} A.~Hewitt, \emph{An epistemological compromise between actor and observer}, in: M.~Nadin (ed.), Anticipation Across Disciplines, Cognitive Systems Monographs~29, Springer, Cham, 2016, pp.~33--54. \href{https://doi.org/10.1007/978-3-319-22599-9_4}{doi:10.1007/978-3-319-22599-9\_4}.
+\bibitem[He1]{He1} A.~Hewitt, \emph{Transition probabilities with the chain law fix the scalars of a Hermitian space}, preprint (2026), version~2.2, \href{https://doi.org/10.5281/zenodo.25502796}{doi:10.5281/\allowbreak zenodo.25502796}; all versions, \href{https://doi.org/10.5281/zenodo.25033266}{doi:10.5281/\allowbreak zenodo.25033266}; \url{https://github.com/ajhewitt/chain-law-hermitian}.
+\bibitem[He2]{He2} A.~Hewitt, \emph{Transition probabilities on orthocomplemented projective planes}, preprint (2026), version~2.2, \href{https://doi.org/10.5281/zenodo.25395097}{doi:10.5281/\allowbreak zenodo.25395097}; all versions, \href{https://doi.org/10.5281/zenodo.25033319}{doi:10.5281/\allowbreak zenodo.25033319}; \url{https://github.com/ajhewitt/chain-law-planes}.
+\bibitem[He3]{He3} A.~Hewitt, \emph{A trichotomy for the chain law on orthocomplemented projective planes}, preprint (2026), version~1.0, \href{https://doi.org/10.5281/zenodo.25506380}{doi:10.5281/\allowbreak zenodo.25506380}; all versions, \href{https://doi.org/10.5281/zenodo.25506379}{doi:10.5281/\allowbreak zenodo.25506379}; \url{https://github.com/ajhewitt/chain-law-trichotomy}.
+\bibitem[KGW]{KGW} H.~Kaiser, E.~A.~George and S.~A.~Werner, \emph{Neutron interferometric search for quaternions in quantum mechanics}, Phys. Rev. A \textbf{29} (1984), 2276--2279. \href{https://doi.org/10.1103/PhysRevA.29.2276}{doi:10.1103/PhysRevA.29.2276}.
+\bibitem[Kl]{Kl} M.~Kleinmann, \emph{Sequences of projective measurements in generalized probabilistic models}, J. Phys. A \textbf{47} (2014), 455304. \href{https://doi.org/10.1088/1751-8113/47/45/455304}{doi:10.1088/1751-8113/47/45/455304}.
+\bibitem[KL]{KL} E.~Knill and R.~Laflamme, \emph{Theory of quantum error-correcting codes}, Phys. Rev. A \textbf{55} (1997), 900--911. \href{https://doi.org/10.1103/PhysRevA.55.900}{doi:10.1103/PhysRevA.55.900}.
+\bibitem[Ku]{Ku} H.~Kummer, \emph{A constructive approach to the foundations of quantum mechanics}, Found. Phys. \textbf{17} (1987), 1--62. \href{https://doi.org/10.1007/BF00751152}{doi:10.1007/BF00751152}.
+\bibitem[Lu]{Lu} G.~L\"uders, \emph{\"Uber die Zustands\"anderung durch den Me\ss proze\ss}, Ann. Physik \textbf{443} (1950), 322--328. \href{https://doi.org/10.1002/andp.19504430510}{doi:10.1002/andp.19504430510}.
+\bibitem[MG]{MG} R.~R.~MacGregor, \emph{On sequential ideal measurements in the exceptional Jordan algebra}, preprint (2026). \href{https://hexagonmath.org/2611.00620}{hexagon:2611.00620}.
+\bibitem[Mi]{Mi} A.~Miklavc, \emph{Quantum axiomatics, representation theorem, and communicability of observations in physics}, J. Math. Phys. \textbf{18} (1977), 1521--1525. \href{https://doi.org/10.1063/1.523456}{doi:10.1063/1.523456}.
+\bibitem[MM]{MM} L.~Masanes and M.~P.~M\"uller, \emph{A derivation of quantum theory from physical requirements}, New J. Phys. \textbf{13} (2011), 063001. \href{https://doi.org/10.1088/1367-2630/13/6/063001}{doi:10.1088/1367-2630/13/6/063001}.
+\bibitem[Pa]{Pa} S.~Pancharatnam, \emph{Generalized theory of interference, and its applications. Part~I: Coherent pencils}, Proc. Indian Acad. Sci. Sect.~A \textbf{44} (1956), 247--262. \href{https://doi.org/10.1007/BF03046050}{doi:10.1007/BF03046050}.
+\bibitem[Pe]{Pe} A.~Peres, \emph{Proposed test for complex versus quaternion quantum theory}, Phys. Rev. Lett. \textbf{42} (1979), 683--686. \href{https://doi.org/10.1103/PhysRevLett.42.683}{doi:10.1103/PhysRevLett.42.683}.
+\bibitem[PL]{PL} M.~F.~Pusey and M.~S.~Leifer, \emph{Logical pre- and post-selection paradoxes are proofs of contextuality}, Electron. Proc. Theor. Comput. Sci. \textbf{195} (2015), 295--306. \href{https://doi.org/10.4204/EPTCS.195.22}{doi:10.4204/EPTCS.195.22}.
+\bibitem[Pr]{Pr} L.~M.~Procopio, L.~A.~Rozema, Z.~J.~Wong, D.~R.~Hamel, K.~O'Brien, X.~Zhang, B.~Daki\'c and P.~Walther, \emph{Single-photon test of hyper-complex quantum theories using a metamaterial}, Nature Commun. \textbf{8} (2017), 15044. \href{https://doi.org/10.1038/ncomms15044}{doi:10.1038/ncomms15044}.
+\bibitem[PV]{PV} J.~Paseka and T.~Vetterlein, \emph{Linear orthosets and orthogeometries}, Internat. J. Theoret. Phys. \textbf{62} (2023), 55. \href{https://doi.org/10.1007/s10773-023-05282-3}{doi:10.1007/s10773-023-05282-3}.
+\bibitem[Ro]{Ro} C.~Rovelli, \emph{Relational quantum mechanics}, Int. J. Theor. Phys. \textbf{35} (1996), 1637--1678. \href{https://doi.org/10.1007/BF02302261}{doi:10.1007/BF02302261}.
+\bibitem[SL1]{SL1} P.~Sza\'nkowski, D.~Lonigro, F.~Sakuldee, \L.~Cywi\'nski and D.~Chru\'sci\'nski, \emph{Phenomenological quantum mechanics: I. Phenomenology of quantum observables}, J. Phys. A \textbf{59} (2026), 355303. \href{https://doi.org/10.1088/1751-8121/ae97a0}{doi:10.1088/1751-8121/ae97a0}.
+\bibitem[SL2]{SL2} P.~Sza\'nkowski, D.~Lonigro, F.~Sakuldee, \L.~Cywi\'nski and D.~Chru\'sci\'nski, \emph{Phenomenological quantum mechanics: II. Deducing the formalism from experimental observations}, J. Phys. A \textbf{59} (2026), 355304. \href{https://doi.org/10.1088/1751-8121/ae97c6}{doi:10.1088/1751-8121/ae97c6}.
+\bibitem[Sv]{Sv} G.~Svetlichny, \emph{Quantum formalism with state-collapse and superluminal communication}, Found. Phys. \textbf{28} (1998), 131--155. \href{https://doi.org/10.1023/A:1018726717481}{doi:10.1023/A:1018726717481}.
+\bibitem[Te]{Te} A.~Tezzin, \emph{Step-by-step derivation of the algebraic structure of quantum mechanics (or from nondisturbing to quantum correlations by connecting incompatible observables)}, preprint (2023). \href{https://arxiv.org/abs/2303.04847}{arXiv:2303.04847}.
+\bibitem[vdW]{vdW} J.~van de Wetering, \emph{Sequential product spaces are Jordan algebras}, J. Math. Phys. \textbf{60} (2019), 062201. \href{https://doi.org/10.1063/1.5093504}{doi:10.1063/1.5093504}.
+\bibitem[Wi]{Wi} A.~Wilce, \emph{Conjugates, filters and quantum mechanics}, Quantum \textbf{3} (2019), 158. \href{https://doi.org/10.22331/q-2019-07-08-158}{doi:10.22331/q-2019-07-08-158}.
+\end{thebibliography}
+\end{document}

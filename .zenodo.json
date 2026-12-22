@@ -1,0 +1,46 @@
+{
+  "title": "Nothing stands alone: quantum kinematics from sequences of answers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Hewitt, Alastair",
+      "affiliation": "antÉ – Institute for Research in Anticipatory Systems",
+      "orcid": "0009-0005-0373-993X"
+    }
+  ],
+  "description": "<p>An observer puts questions, one after another, that are answered yes or no. We take as given the probability of every sequence of answers and nothing else: no space, no logic of propositions, no mixtures, no symmetry, no dimension and no second system. We assume three things. (1) If the no to a question is never followed by some later answer, putting the question makes no difference to that answer. (2) Every state can be asked for: some answer is certain in it and in no other state. (3) Nothing stands alone: every open question has a partner, another question that can be put before or after it and whose answer can tell the answer to it; and the order of two noes can matter in a way that no further noes undo. We prove that this holds if and only if the answers are projections on a complex Hilbert space of dimension at least three, among them the projection on every state, the states are dense, and the probability of a sequence is the squared length of what its projections, one after the other, leave of a unit vector. Each assumption has its share. Where three states exclude one another, (1) and (2) give a space over the real numbers, the complex numbers or the quaternions, or the octonion plane. The order of two noes singles out the complex numbers. And the qubit shows why nothing may stand alone. By itself it has no law, and its probabilities are almost arbitrary. A single question elsewhere, indifferent to it, gives it the rule cos²(θ/2). One consequence is a general law: an answer that could not have been otherwise, given what comes before and after it, makes no difference.</p>",
+  "notes": "<p>Read the paper (PDF): <a href=\"https://github.com/ajhewitt/chain-law-kinematics/blob/v1.0/chain_law_kinematics.pdf\">chain_law_kinematics.pdf</a></p><p>The record holds the LaTeX source, the compiled PDF, the same paper in Springer Nature's journal template in the folder sn, and the folder anc with the script that checks lemmas, formulas and examples of the paper in exact arithmetic, with its recorded runs. Version 1.0. Companion papers: <i>Transition probabilities with the chain law fix the scalars of a Hermitian space</i>, <a href=\"https://doi.org/10.5281/zenodo.25033266\">doi:10.5281/zenodo.25033266</a>, <i>Transition probabilities on orthocomplemented projective planes</i>, <a href=\"https://doi.org/10.5281/zenodo.25033319\">doi:10.5281/zenodo.25033319</a>, and <i>A trichotomy for the chain law on orthocomplemented projective planes</i>, <a href=\"https://doi.org/10.5281/zenodo.25506379\">doi:10.5281/zenodo.25506379</a>.</p>",
+  "keywords": [
+    "reconstruction of quantum theory",
+    "sequential measurement",
+    "chain law",
+    "projection postulate",
+    "transition probability",
+    "complex numbers in quantum theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25033266",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25033319",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25506379",
+      "relation": "cites",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}
