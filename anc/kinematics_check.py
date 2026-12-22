@@ -11,7 +11,8 @@ A  Sequences of answers over Q(i) (Sections 2, 3 and 6).
      A1  what is given, (2.1);
      A2  the chain law (1);
      A3  what a no leaves, (3.1);
-     A4  Corollary 6, and that a question can make a difference where both answers are possible.
+     A4  Corollary 6, and that a question can make a difference where both answers are possible;
+     A5  the bound in Section 6 on what asking changes.
 B  Questions without order (Lemma 9).
      B1  commuting projections have no order, and neither spoils an answer to the other;
      B2  where two projections do not commute, an answer is spoiled;
@@ -251,7 +252,7 @@ def part_a(samples=300):
     check(f"A3 (3.1): what a no leaves, {samples} states", a3)
     altered("(3.1) for a state y that does not exclude b", every_state)
 
-    a4, additive, changed, m = True, True, 0, 0
+    a4, a5, additive, smaller, changed, m = True, True, True, True, 0, 0
     while m < samples:
         n, g, e, u = setting(2)
         y, f = rand_vector(n, 2), after(u, e, g)
@@ -266,12 +267,17 @@ def part_a(samples=300):
         a4 &= prob(u + [(z, True)] + v, e, g) == prob(u + v, e, g)
         both = [prob(u + [(r, answer)] + v, e, g) for answer in (True, False)]
         additive &= sum(both) == prob(u + v, e, g)
+        difference = sum(both) - prob(u + v, e, g)
+        a5 &= difference ** 2 <= 4 * both[0] * both[1]
+        smaller &= difference ** 2 <= both[0] * both[1]
         changed += min(both) > 0 and sum(both) != prob(u + v, e, g)
         m += 1
     check(f"A4 Corollary 6: an answer that could not have been otherwise makes no difference, {samples} cases", a4)
     check(f"A4 where both answers are possible a question can make a difference, {changed} of {samples} cases",
           changed > samples // 2)
+    check(f"A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), {samples} cases", a5)
     altered("P(uQv) + P(uQ'v) = P(uv) for every question", additive)
+    altered("the bound on what asking changes without the factor 2", smaller)
 
 
 # ------------------------------------------------------------------ B: questions without order

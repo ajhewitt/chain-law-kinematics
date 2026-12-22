@@ -14,6 +14,7 @@ Statement map
   Section 2.2, assumption (1)      A2.
   Section 3, equation (3.1)        A3: what a no leaves.
   Corollary 6                      A4.
+  Section 6, interference          A5: the bound on what asking changes.
   Lemma 9                          B1 to B3.
   Theorem 3 over R, C and H        C1: every number but 0 is an amplitude, up to a positive factor; C2: the
                                    amplitudes of products and of exchanged pairs, and (4.1); C3: the table,
@@ -36,10 +37,11 @@ folder:
   python3 -I -B kinematics_check.py
   python3 -I -B kinematics_check.py --mutate
 
-With --mutate it also runs eleven altered versions of the claims it checks: the chain law for an answer
+With --mutate it also runs twelve altered versions of the claims it checks: the chain law for an answer
 that can follow both answers, (3.1) for a state that does not exclude b, questions that never make a
-difference, projections that do not commute taken as questions without order, equal amplitudes for
-exchanged pairs over C, interchanged factors and the no to b as an excursion that turns every pair round
-over H, equal states for exchanged pairs over O, the wrong sign in Proposition 5(b), the partners
-elsewhere in the same order, and the chain law in the example without (1). Each must be detected; the
+difference, the bound on what asking changes without its factor 2, projections that do not commute taken
+as questions without order, equal amplitudes for exchanged pairs over C, interchanged factors and the no
+to b as an excursion that turns every pair round over H, equal states for exchanged pairs over O, the
+wrong sign in Proposition 5(b), the partners elsewhere in the same order, and the chain law in the
+example without (1). Each must be detected; the
 recorded run includes this.
