@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Nothing stands alone: quantum kinematics from sequences of answers"
+title: "Quantum kinematics from sequences of answers"
 version: "1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/ajhewitt/chain-law-kinematics"
@@ -19,7 +19,7 @@ keywords:
   - complex numbers in quantum theory
 preferred-citation:
   type: article
-  title: "Nothing stands alone: quantum kinematics from sequences of answers"
+  title: "Quantum kinematics from sequences of answers"
   status: preprint
   year: 2026
   authors:

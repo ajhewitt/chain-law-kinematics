@@ -1,5 +1,5 @@
 Ancillary files for
-A. Hewitt, Nothing stands alone: quantum kinematics from sequences of answers (2026).
+A. Hewitt, Quantum kinematics from sequences of answers (2026).
 
 The script's docstring gives the details.
 
@@ -31,10 +31,12 @@ Statement map
   Corollary 5                      A4.
   Section 8, equation (8.1)        A6: the square of the length of what a question changes.
   Section 8, interference          A5: the bound on what asking changes.
+  Section 8, noise                 A7: a noisy question here as an ideal one about here and elsewhere.
   Section 8, source of the
   chain law                        F1: a sequence here and the partners elsewhere; F2: the four probabilities.
   Section 9                        G1: without the chain law; G2: without a question for every state, with the
-                                   qubit beside a register.
+                                   qubit beside a register, without (a), and two qubits side by side,
+                                   without (b).
   Theorems 1 and 2(a),
   Proposition 18                   not checked: the script runs on finite samples and tests no proof.
 
@@ -44,11 +46,12 @@ minute. Run it from this folder:
   python3 -I -B kinematics_check.py
   python3 -I -B kinematics_check.py --mutate
 
-With --mutate it also runs fifteen altered versions of the claims it checks: the chain law for an answer
+With --mutate it also runs seventeen altered versions of the claims it checks: the chain law for an answer
 that can follow both answers, (3.1) for a state that does not exclude b, questions that never make a
 difference, the bound on what asking changes without its factor 2, (8.1) with the probability of the yes
 alone, projections that do not commute taken as questions without order, two noes over C whose order
 never matters, Lemma 9 without its factor, Lemma 10 with one of the two changes alone, round trips over H
 that can always be exchanged, the Born rule without the part along J, (B.2) without the product of the
-coordinates, the wrong sign in Proposition 4(a), the partners elsewhere in the same order, and the chain
-law in the example without it. Each must be detected; the recorded run includes this.
+coordinates, the wrong sign in Proposition 4(a), the partners elsewhere in the same order, the chain law in
+the example without it, (a) for the qubit beside a register, and (b) for the two qubits side by side. Each
+must be detected; the recorded run includes this.

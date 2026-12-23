@@ -1,4 +1,4 @@
-"""Checks for "Nothing stands alone: quantum kinematics from sequences of answers" (A. Hewitt, 2026).
+"""Checks for "Quantum kinematics from sequences of answers" (A. Hewitt, 2026).
 
 All arithmetic is exact (fractions.Fraction). The script checks lemmas, formulas and examples, mostly
 on random data; it does not test the proofs, and no proof depends on it. Numbers refer to the paper.
@@ -15,7 +15,8 @@ A  Sequences of answers over Q(i) (Sections 2, 3 and 8).
      A3  what a no leaves, (3.1);
      A4  Corollary 5, and that a question can make a difference where both answers are possible;
      A5  the bound in Section 8 on what asking changes;
-     A6  the square of the length of what a question changes, (8.1).
+     A6  the square of the length of what a question changes, (8.1);
+     A7  the noise remark in Section 8: a noisy question here is an ideal one about here and elsewhere.
 B  Questions without order (Lemma 16).
      B1  commuting projections have no order, and neither spoils an answer to the other;
      B2  where two projections do not commute, an answer is spoiled;
@@ -45,7 +46,8 @@ F  The source of the chain law (Section 8), for a maximally entangled vector of 
      F2  the four probabilities at the end of that paragraph.
 G  The examples of Section 9 and of Theorem 2(c).
      G1  without the chain law;
-     G2  without a question for every state: a mixed own state, and a qubit beside a register;
+     G2  without a question for every state: a mixed own state; without (a), a qubit beside a register; without
+         (b), two qubits side by side;
      G3  pairs of states with random numbers obey (1).
 
 Run:  python3 -I -B kinematics_check.py            (all checks must pass)
@@ -325,6 +327,20 @@ def part_a(samples=300):
         m += 1
     check(f"A6 (8.1): what a question changes has the squared length P(yes) P(no), {samples} questions", a6)
     altered("(8.1) with the probability of the yes alone", odds)
+
+    a7, i2, turn = True, unit_matrix(2), [[c(0), c(-1)], [c(1), c(0)]]                 # turn takes f to g and g to -f
+    pairs = [(Fr(3, 5), Fr(4, 5)), (Fr(5, 13), Fr(12, 13)), (Fr(15, 17), Fr(8, 17)), (Fr(0), Fr(1)), (Fr(1), Fr(0))]
+    for _ in range(40):
+        one_ray = projection(column(2))
+        rays, roots = (one_ray, neg(one_ray)), (rng.choice(pairs), rng.choice(pairs))
+        noisy = combine([(r[0] ** 2, ray) for r, ray in zip(roots, rays)])
+        root, co_root = (combine([(r[k], ray) for r, ray in zip(roots, rays)]) for k in (0, 1))
+        u = combine([(1, kron(root, i2)), (1, kron(co_root, turn))])
+        q = m_mul(dagger(u), m_mul(kron(i2, projection(basis_vector(0, 2))), u))
+        v = column(2)
+        a7 &= m_mul(dagger(u), u) == unit_matrix(4) and m_mul(q, q) == q == dagger(q)
+        a7 &= sq(m_mul(q, kron(v, basis_vector(0, 2)))) == m_mul(dagger(v), m_mul(noisy, v))[0][0][0]
+    check("A7 Section 8, noise: a noisy question here is an ideal one about here and elsewhere, 40 cases", a7)
 
 
 # ------------------------------------------------------------------ B: questions without order
@@ -838,33 +854,59 @@ def part_g(samples=80):
             table[x][y + 1] = 1 - table[x][y]
         return table
 
-    beside = True
-    for _ in range(5):                                    # a pair (x, i): x is in the table, i in the register
-        table, places = random_table(), list(itertools.product(range(size), repeat=2))
-        subsets = [frozenset(k) for n in range(1, size) for k in itertools.combinations(range(size), n)]
+    beside = apart = True                                 # without (a): a register with two values beside a qubit;
+    register_a = apart_b = False                          # a question is a pair of "yes", "no" or a state to ask for
+    options = ["yes", "no"] + list(range(size))
+    questions, opposite_of = list(itertools.product(options, repeat=2)), {"yes": "no", "no": "yes"}
 
-        def lead_pair(w, x, i):
+    def no_of(q): return tuple(opposite_of[o] if isinstance(o, str) else o ^ 1 for o in q)
+
+    for _ in range(5):
+        table, places = random_table(), list(itertools.product(range(size), range(2)))
+
+        def after_pair(w, x, i):
             r = Fr(1)
-            for a in w:
-                if isinstance(a, frozenset):
-                    r *= int(i in a)
-                else:
-                    r, x = r * table[x][a], a
-            return (r, x, i) if r else 0
+            for q in w:
+                o = q[i]
+                r, x = (r * int(o == "yes"), x) if isinstance(o, str) else (r * table[x][o], o)
+            return (r, x) if r else 0
 
-        def no_of(a): return frozenset(range(size)) - a if isinstance(a, frozenset) else a ^ 1
-        def own(w): return sum((r[0] for r in (lead_pair(w, x, x) for x in range(size)) if r), Fr(0)) / size
-        beside &= all(any(lead_pair((z, x), i, i) for z in range(size)) for x, i in places)    # all pairs occur
-        for q, r in itertools.product(list(range(size)) + subsets, repeat=2):
-            if not any(lead_pair((no_of(q), r), x, i) for x, i in places):
-                beside &= all(lead_pair((q, r), x, i) == lead_pair((r,), x, i) for x, i in places)
-        for z, a in itertools.product(range(size), subsets):
-            beside &= all(lead_pair((z, a), x, i) == lead_pair((a, z), x, i) for x, i in places)
-        for z in range(size):
-            w, is_z = (frozenset((z, z ^ 1)),), frozenset((z,))
-            beside &= own(w + (z,)) > 0 and own(w + (z ^ 1,)) > 0
-            beside &= own(w + (z, no_of(is_z))) == 0 == own(w + (z ^ 1, is_z))
-    check("G2 a qubit beside a register: the chain law, no order, and an answer that tells the other, 5 tables", beside)
+        for q, r in itertools.product(questions, repeat=2):
+            if not any(after_pair((no_of(q), r), x, i) for x, i in places):
+                beside &= all(after_pair((q, r), x, i) == after_pair((r,), x, i) for x, i in places)
+        for one_kind, z in itertools.product(itertools.product(("yes", "no"), repeat=2), range(size)):
+            beside &= all(after_pair((one_kind, (z, z)), x, i) == after_pair(((z, z), one_kind), x, i)
+                          for x, i in places)
+        # a state says which values are possible, and the state of the qubit for each of them
+        states = [t for t in itertools.product([None] + list(range(size)), repeat=2) if t != (None, None)]
+        certain = {t: {q for q in questions if all(x is None or o in ("yes", x) for o, x in zip(q, t))} for t in states}
+        for t in states:
+            at_once = tuple("no" if x is None else x for x in t)
+            beside &= all((at_once in certain[u]) == (certain[t] <= certain[u]) for u in states)
+        register_a |= not any(t != u and certain[t] <= certain[u] for t, u in itertools.product(states, repeat=2))
+
+        # without (b): two qubits side by side; a question is (which qubit, state to ask for)
+        tables, asks = (random_table(), random_table()), list(itertools.product(range(2), range(size)))
+
+        def after_two(w, state):
+            r, state = Fr(1), list(state)
+            for k, z in w:
+                r, state[k] = r * tables[k][state[k]][z], z
+            return (r, tuple(state)) if r else 0
+
+        two = list(itertools.product(range(size), repeat=2))
+        for (k, y), r in itertools.product(asks, repeat=2):
+            if not any(after_two(((k, y ^ 1), r), t) for t in two):
+                apart &= all(after_two(((k, y), r), t) == after_two((r,), t) for t in two)
+        apart &= all(after_two(((0, y), (1, z)), t) == after_two(((1, z), (0, y)), t)
+                     for y, z in itertools.product(range(size), repeat=2) for t in two)
+        certain = {t: {(k, z) for k, z in asks if tables[k][t[k]][z] == 1} for t in two}
+        apart &= not any(t != u and certain[t] <= certain[u] for t, u in itertools.product(two, repeat=2))
+        apart_b |= any(all((q in certain[u]) == (u == t) for u in two) for q in asks for t in two)
+    check("G2 without (a), a qubit beside a register: the chain law, no order, and (b), 5 tables", beside)
+    check("G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables", apart)
+    altered("(a) for the qubit beside a register", register_a)
+    altered("(b) for the two qubits side by side", apart_b)
 
     g3, uses = True, 0
     for _ in range(5):

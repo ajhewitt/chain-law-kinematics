@@ -1,4 +1,4 @@
-# Nothing stands alone: quantum kinematics from sequences of answers
+# Quantum kinematics from sequences of answers
 
 Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 1.0, in preparation.
 

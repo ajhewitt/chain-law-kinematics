@@ -1,4 +1,4 @@
-Run: 2026-12-23 01:18 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-23 02:03 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B kinematics_check.py
 PASS A1 (2.1): one of two answers, and the same answer when put again, 300 sequences
@@ -9,6 +9,7 @@ PASS A4 Corollary 5: an answer that could not have been otherwise makes no diffe
 PASS A4 where both answers are possible a question can make a difference, 298 of 300 cases
 PASS A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), 300 cases
 PASS A6 (8.1): what a question changes has the squared length P(yes) P(no), 300 questions
+PASS A7 Section 8, noise: a noisy question here is an ideal one about here and elsewhere, 40 cases
 PASS B1 Lemma 16(a): commuting projections have no order, and neither spoils the other, 60 pairs
 PASS B2 Lemma 16(a): where they do not commute an answer is spoiled, 60 pairs
 PASS B3 Lemma 16(b): S_R inside S_Q gives no order, 60 pairs
@@ -58,10 +59,11 @@ PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
 PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
 PASS G1 without the chain law: the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
 PASS G2 without a question for every state: the chain law for a mixed own state, 80 sequences
-PASS G2 a qubit beside a register: the chain law, no order, and an answer that tells the other, 5 tables
+PASS G2 without (a), a qubit beside a register: the chain law, no order, and (b), 5 tables
+PASS G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables
 PASS G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables
 
-59 checks, 0 failed
+61 checks, 0 failed
 exit code 0
 
 $ python3 -I -B kinematics_check.py --mutate
@@ -73,6 +75,7 @@ PASS A4 Corollary 5: an answer that could not have been otherwise makes no diffe
 PASS A4 where both answers are possible a question can make a difference, 298 of 300 cases
 PASS A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), 300 cases
 PASS A6 (8.1): what a question changes has the squared length P(yes) P(no), 300 questions
+PASS A7 Section 8, noise: a noisy question here is an ideal one about here and elsewhere, 40 cases
 PASS B1 Lemma 16(a): commuting projections have no order, and neither spoils the other, 60 pairs
 PASS B2 Lemma 16(a): where they do not commute an answer is spoiled, 60 pairs
 PASS B3 Lemma 16(b): S_R inside S_Q gives no order, 60 pairs
@@ -122,7 +125,8 @@ PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
 PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
 PASS G1 without the chain law: the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
 PASS G2 without a question for every state: the chain law for a mixed own state, 80 sequences
-PASS G2 a qubit beside a register: the chain law, no order, and an answer that tells the other, 5 tables
+PASS G2 without (a), a qubit beside a register: the chain law, no order, and (b), 5 tables
+PASS G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables
 PASS G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables
 detected the chain law for an answer that can follow both answers
 detected (3.1) for a state y that does not exclude b
@@ -139,7 +143,9 @@ detected (B.2) without the product of the coordinates
 detected Proposition 4(a) with p = (1 - n.m)/2
 detected a sequence here leaves what the partners elsewhere leave in the same order
 detected the chain law for the changed question of e3
+detected (a) for the qubit beside a register
+detected (b) for the two qubits side by side
 
-59 checks, 0 failed
-15 altered claims, 0 missed
+61 checks, 0 failed
+17 altered claims, 0 missed
 exit code 0
