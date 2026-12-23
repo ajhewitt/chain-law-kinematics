@@ -5,38 +5,48 @@ on random data; it does not test the proofs, and no proof depends on it. Numbers
 
 A scalar is a list of 1, 2, 4 or 8 rational numbers: a rational number, an element of Q(i), a rational
 quaternion or a rational octonion. Vectors have their scalars on the right and a form with positive
-weights. Projections of any rank are matrices over Q(i).
+weights. Points of the octonion plane are idempotent matrices. Projections of any rank are matrices
+over Q(i). In part C a state is a ray or a point, and everything is computed from the numbers p(x, y)
+and from what a no leaves.
 
-A  Sequences of answers over Q(i) (Sections 2, 3 and 6).
+A  Sequences of answers over Q(i) (Sections 2, 3 and 8).
      A1  what is given, (2.1);
-     A2  the chain law (1);
+     A2  assumption (1), and the chain law as in Lemma 7;
      A3  what a no leaves, (3.1);
-     A4  Corollary 6, and that a question can make a difference where both answers are possible;
-     A5  the bound in Section 6 on what asking changes.
-B  Questions without order (Lemma 9).
+     A4  Corollary 5, and that a question can make a difference where both answers are possible;
+     A5  the bound in Section 8 on what asking changes;
+     A6  the square of the length of what a question changes, (8.1).
+B  Questions without order (Lemma 16).
      B1  commuting projections have no order, and neither spoils an answer to the other;
      B2  where two projections do not commute, an answer is spoiled;
      B3  S_R inside S_Q gives no order.
-C  Excursions over Q, Q(i) and the rational quaternions (Theorem 3).
-     C1  every scalar but 0 is, up to a positive factor, the amplitude of an excursion of two noes;
-     C2  amplitudes multiply, the exchanged pair has the conjugate one, and (4.1);
-     C3  the table of Theorem 3.
-D  Excursions in the plane over the rational octonions (Theorem 3).
-     D1  two noes in coordinates;
-     D2  the excursion of the proof turns every pair round.
-E  Partners and qubits (Propositions 4 and 5, Remark 10).
-     E1  the partner in the proof of Proposition 4, and that there is none in two dimensions;
-     E2  Proposition 5(b), for a qubit beside another system and for five reflections on C^4;
-     E3  the dimension of the space that the products of these reflections span;
-     E4  Proposition 5(c);
+C  What a question changes, over Q, Q(i), the rational quaternions and the rational octonions
+   (Sections 4 to 6 and the appendices).
+     C1  Lemma 8(e) and (f);
+     C2  (4.2) to (4.5);
+     C3  Lemma 9: going round multiplies a change by p(u, v);
+     C4  Lemma 10: three ways interfere only in pairs, with the formula in its proof;
+     C5  Lemma 11: the sum and the opposite of changes are changes;
+     C6  (5.3) and (5.4);
+     C7  the table of Theorem 2(b);
+     C8  over Q(i), in dimension four: the difference between the two orders is a multiple of J, (6.1), J commutes
+         with the round trips of other planes (Lemma 13), and with J the changes give the Born rule (Lemma 14);
+     C9  over the quaternions, in dimension four: G_h B_v = B_v' (Appendix B).
+D  The octonion plane: the coordinates of the changes give the standard numbers, (B.2).
+E  Partners and qubits (Propositions 3 and 4, Remark 17).
+     E1  the partner in the proof of Proposition 3, and that there is none in two dimensions;
+     E2  any two different questions without order agree in some state;
+     E3  Proposition 4(a), for a qubit beside another system and for five reflections on C^4, and the
+         dimension of the space that the products of these reflections span;
+     E4  Proposition 4(b);
      E5  probabilities that are possible for pairs of states and not for a qubit with a partner.
-F  The source of the chain law (Section 6), for a maximally entangled vector of C^3 x C^3.
+F  The source of the chain law (Section 8), for a maximally entangled vector of C^3 x C^3.
      F1  a sequence here leaves what the partners elsewhere leave in the reverse order;
      F2  the four probabilities at the end of that paragraph.
-G  The examples of Section 7 and of Theorem 2(b).
-     G1  without (1);
-     G2  without (2);
-     G3  pairs of states with random numbers obey the chain law.
+G  The examples of Section 9 and of Theorem 2(c).
+     G1  without the chain law;
+     G2  without a question for every state: a mixed own state, and a qubit beside a register;
+     G3  pairs of states with random numbers obey (1).
 
 Run:  python3 -I -B kinematics_check.py            (all checks must pass)
       python3 -I -B kinematics_check.py --mutate   (every altered claim must be detected)
@@ -46,6 +56,7 @@ import itertools
 import random
 import sys
 from fractions import Fraction as Fr
+from math import gcd, lcm
 
 MUTATE = "--mutate" in sys.argv
 results, claims = [], []
@@ -236,8 +247,21 @@ def part_a(samples=300):
         a2 &= prob(w + [(b, False), (y, True)], e, g) == prob(w + [(y, True)], e, g)
         every_answer &= prob(w + [(b, False), (r, True)], e, g) == prob(w + [(r, True)], e, g)
         m += 1
-    check(f"A2 (1): the chain law, {samples} sequences", a2)
-    altered("(1) for an answer that can follow both answers", every_answer)
+    check(f"A2 Lemma 7: the chain law, {samples} sequences", a2)
+    altered("the chain law for an answer that can follow both answers", every_answer)
+
+    state_law, m = True, 0
+    while m < samples:
+        x, r = column(4), column(4)
+        y = m_mul(neg(projection(x)), r)
+        if not sq(y):
+            continue
+        q = combine([(1, projection(x)), (1, projection(y))])      # certain in the state x
+        w = [a if rng.random() < 0.5 else neg(a) for a in (projection(column(4)) for _ in range(rng.randint(0, 2)))]
+        e = column(4)
+        state_law &= sq(lead(w + [q, projection(x)], e)) == sq(lead(w + [projection(x)], e))
+        m += 1
+    check(f"A2 (1): a question whose answer x settles makes no difference before x, {samples} sequences", state_law)
 
     a3, every_state, m = True, True, 0
     while m < samples:
@@ -272,12 +296,35 @@ def part_a(samples=300):
         smaller &= difference ** 2 <= both[0] * both[1]
         changed += min(both) > 0 and sum(both) != prob(u + v, e, g)
         m += 1
-    check(f"A4 Corollary 6: an answer that could not have been otherwise makes no difference, {samples} cases", a4)
+    check(f"A4 Corollary 5: an answer that could not have been otherwise makes no difference, {samples} cases", a4)
     check(f"A4 where both answers are possible a question can make a difference, {changed} of {samples} cases",
           changed > samples // 2)
     check(f"A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), {samples} cases", a5)
     altered("P(uQv) + P(uQ'v) = P(uv) for every question", additive)
     altered("the bound on what asking changes without the factor 2", smaller)
+
+    a6, odds, m = True, True, 0
+    while m < samples:
+        x, y = column(4), column(4)
+        q = projection(y)
+        if m % 2:                                         # an answer that several states can follow
+            q = combine([(1, q), (1, projection(m_mul(neg(q), column(4))))])
+        t, s = m_mul(q, x), m_mul(neg(q), x)
+        if not sq(t) or not sq(s) or m_mul(q, q) != q:
+            continue
+        yes_p, no_p = sq(t) / sq(x), sq(s) / sq(x)
+
+        def table(u, v):
+            z = m_mul(dagger(u), v)[0][0]
+            return (z[0] ** 2 + z[1] ** 2) / (sq(u) * sq(v))
+
+        parts = [(Fr(1), x), (-yes_p, t), (-no_p, s)]
+        square_length = sum(r1 * r2 * table(u, v) for r1, u in parts for r2, v in parts) / 2
+        a6 &= square_length == yes_p * no_p
+        odds &= square_length == yes_p
+        m += 1
+    check(f"A6 (8.1): what a question changes has the squared length P(yes) P(no), {samples} questions", a6)
+    altered("(8.1) with the probability of the yes alone", odds)
 
 
 # ------------------------------------------------------------------ B: questions without order
@@ -297,7 +344,7 @@ def part_b(samples=60):
         for a, b in itertools.product((q, neg(q)), (r, neg(r))):
             b1 &= sq(lead([a, b, v], x)) == sq(lead([b, a, v], x))
             b1 &= sq(lead([a, b, neg(a)], x)) == 0 == sq(lead([b, a, neg(b)], x))
-    check(f"B1 Lemma 9(a): commuting projections have no order, and neither spoils the other, {samples} pairs", b1)
+    check(f"B1 Lemma 16(a): commuting projections have no order, and neither spoils the other, {samples} pairs", b1)
 
     b2, no_order, m = True, True, 0
     while m < samples:
@@ -308,7 +355,7 @@ def part_b(samples=60):
         b2 &= any(sq(lead([a, b, neg(a)], x)) > 0 for a, b in ((q, r), (neg(q), r), (r, q), (neg(r), q)))
         no_order &= sq(lead([q, r, v], x)) == sq(lead([r, q, v], x))
         m += 1
-    check(f"B2 Lemma 9(a): where they do not commute an answer is spoiled, {samples} pairs", b2)
+    check(f"B2 Lemma 16(a): where they do not commute an answer is spoiled, {samples} pairs", b2)
     altered("projections that do not commute have no order", no_order)
 
     b3, m = True, 0
@@ -322,80 +369,10 @@ def part_b(samples=60):
         for a, b in itertools.product((q, neg(q)), (r, neg(r))):
             b3 &= sq(lead([a, b, v], x)) == sq(lead([b, a, v], x))
         m += 1
-    check(f"B3 Lemma 9(b): S_R inside S_Q gives no order, {samples} pairs", b3)
+    check(f"B3 Lemma 16(b): S_R inside S_Q gives no order, {samples} pairs", b3)
 
 
-# ------------------------------------------------------------------ C: excursions, associative scalars
-def part_c(d, name, samples=150):
-    g = [Fr(1), Fr(2), Fr(3)]
-    i, o = one(d), nul(d)
-    a, b, far = [i, o, o], [o, i, o], [o, o, i]           # far is the state c of the paper
-
-    def excluding(k):
-        """The state between a and b that excludes a + bk."""
-        return b if zero(k) else no([i, k, o], a, g)
-
-    def go(noes, v):
-        for y in noes:
-            v = no(y, v, g)
-        return v
-
-    def amplitude(noes):
-        r = go(noes, a)
-        if not (zero(r[1]) and zero(r[2])):
-            raise ValueError("not an excursion")
-        return r[0]
-
-    c1 = c2 = equal = swapped = b_turns = True
-    differ = turned = m = 0
-    while m < samples:
-        mu = rand_nonzero(d, 3)
-        kappa = scale(sub(mu, i), g[0] / g[1])
-        ratio = mul(amplitude([excluding(kappa), excluding(i), b]), inv(mu))
-        c1 &= ratio[0] > 0 and zero(ratio[1:])
-        k1, k2 = rand(d), rand(d)
-        pair, exchanged = [excluding(k1), excluding(k2), b], [excluding(k2), excluding(k1), b]
-        other = [excluding(rand(d)) for _ in range(rng.randint(1, 4))] + [b]
-        if vanishes(go(pair, a)) or vanishes(go(other, a)):
-            continue
-        lam, s = amplitude(pair), [i, o, rand_nonzero(d)]
-        c2 &= amplitude(exchanged) == conj(lam) and go(pair, far) == far
-        c2 &= amplitude(other + pair) == mul(lam, amplitude(other))
-        c2 &= same_ray(go(pair, s), [i, o, mul(s[2], inv(lam))], g)
-        c2 &= same_ray(go(pair, s), go(exchanged, s), g) == zero(lam[1:])
-        equal &= amplitude(exchanged) == lam
-        swapped &= amplitude(other + pair) == mul(amplitude(other), lam)
-        b_turns &= same_ray(go([b] + pair, s), go(exchanged + [b], s), g)
-        m += 1
-        if zero(lam[1:]):
-            continue
-        differ += 1
-        if d == 2:
-            turned += same_ray(go(other + pair, s), go(exchanged + other, s), g)
-        if d == 4:
-            while True:                                   # mu = lam nu - nu lam, as in the proof
-                nu = rand_nonzero(4)
-                mu = sub(mul(lam, nu), mul(nu, lam))
-                if not zero(mu):
-                    break
-            turn = [excluding(scale(sub(mu, i), g[0] / g[1])), excluding(i), b]
-            turned += mul(lam, mu) == mul(mu, conj(lam)) and same_ray(go(turn + pair, s), go(exchanged + turn, s), g)
-    check(f"C1 {name}: every number but 0 is an amplitude, up to a positive factor, {samples} numbers", c1)
-    check(f"C2 {name}: products, the conjugate for the exchanged pair, and (4.1), {samples} pairs", c2)
-    if d == 1:
-        check(f"C3 {name}: two noes exchanged lead to the same states, {samples} pairs", differ == 0)
-    if d == 2:
-        check(f"C3 {name}: {differ} of {samples} pairs differ from the exchanged ones, and no excursion tried "
-              "turns one round", differ > samples // 3 and turned == 0)
-        altered("C: the exchanged pair has the same amplitude", equal)
-    if d == 4:
-        check(f"C3 {name}: {differ} of {samples} pairs differ from the exchanged ones, and the excursion of the "
-              "proof turns each round", differ > samples // 3 and turned == differ)
-        altered("H: the amplitude of L followed by N taken as lambda(L) lambda(N)", swapped)
-        altered("H: the no to b turns every pair round", b_turns)
-
-
-# ------------------------------------------------------------------ D: the octonion plane, points as idempotents
+# ------------------------------------------------------------------ the octonion plane, points as idempotents
 def jordan(a, b):
     s = [[nul(8) for _ in range(3)] for _ in range(3)]
     for i, k in itertools.product(range(3), repeat=2):
@@ -431,48 +408,253 @@ def point(s, t):
     return [[scale(mul(conj(v[i]), v[k]), 1 / n) for k in range(3)] for i in range(3)]
 
 
-def part_d(samples=12):
-    i, o = one(8), nul(8)
-    a = point(o, o)
-    b = [[i if j == k == 1 else o for k in range(3)] for j in range(3)]
+# ------------------------------------------------------------------ states of the four kinds
+def tidy(v):
+    """A positive multiple of the vector v with small integers."""
+    entries = [x for s in v for x in s]
+    m = lcm(*(x.denominator for x in entries))
+    k = gcd(*(int(x * m) for x in entries))
+    return [scale(s, Fr(m, k)) for s in v]
 
-    def excluding(k):
-        """The point between a and b that excludes (k, 0)."""
-        return b if zero(k) else point(scale(inv(conj(k)), -1), o)
 
-    def go(noes, s):
-        for y in noes:
-            if trace_product(s, y) != 0:
-                s = excluded_by(excluded_by(s, y), y)
-        return s
+class Model:
+    """What follows from the numbers p(x, y) and from the states x_b that the noes leave. A member of the space S of
+    Section 4 is a list of pairs (rational number, state); two members are equal if they agree on random states."""
+    def prepare(self): self.tests = [self.state() for _ in range(self.size + 2)]
 
-    d1 = d2 = True
-    differ = outside = m = 0
+    def away(self, *states):
+        """A random state that excludes the given ones, which exclude one another."""
+        while True:
+            x = self.state()
+            for b in states:
+                if self.p(x, b) == 1:
+                    break
+                x = self.leave(x, b)
+            else:
+                return x
+
+    def frame(self, k):
+        out = []
+        for _ in range(k):
+            out.append(self.away(*out))
+        return out
+
+    def between(self, u, v, *others):
+        """A third state of the line through u and v that excludes none of the others."""
+        while True:
+            x = self.on_line(u, v)
+            if 0 < self.p(x, u) < 1 and all(0 < self.p(x, y) < 1 for y in others):
+                return x
+
+    def meet(self, x, y, u, v): return self.pole(self.pole(x, y), self.pole(u, v))
+    def value(self, f, y): return sum((r * self.p(x, y) for r, x in f), Fr(0))
+    def dot(self, f, g): return sum((r * self.value(f, y) for r, y in g), Fr(0)) / 2
+    def equal(self, f, g): return all(self.value(f, y) == self.value(g, y) for y in self.tests)
+
+    def no(self, b, f):
+        """T_b f"""
+        return [(r * (1 - self.p(x, b)), self.leave(x, b)) for r, x in f if self.p(x, b) != 1]
+
+    def change(self, x, c):
+        """The change at x with respect to c."""
+        f = [(1 / self.p(x, c), x)]
+        return minus(f + [(Fr(-1), c)], self.no(c, f))
+
+    def onto(self, v, u, f):
+        """The projection on N_v of the member f of N_u; u and v exclude c."""
+        if self.p(u, v) in (0, 1):
+            return f if self.p(u, v) else []
+        return self.no(self.leave(u, v), f)
+
+    def turn(self, a, v, f):
+        """B_v f for f in N_a, as in (5.1)."""
+        return minus(times(1 / self.p(a, v), self.onto(v, a, f)), f)
+
+    def trip(self, a, v, w, f):
+        """The excursion y'z'b' on N_a; v and w are the opposites of y and z."""
+        return self.onto(a, w, self.onto(w, v, self.onto(v, a, f)))
+
+
+def times(r, f): return [(r * s, x) for s, x in f]
+def minus(f, g): return f + times(-1, g)
+
+
+class Rays(Model):
+    """The rays of the vectors with n entries, each a scalar with d rational parts."""
+    def __init__(self, d, n):
+        self.d, self.n, self.g = d, n, [Fr(k) for k in (1, 2, 3, 1)[:n]]
+        self.size = n + d * n * (n - 1) // 2              # the dimension of the space S
+        self.prepare()
+
+    def p(self, x, y): return p(x, y, self.g)
+    def leave(self, x, b): return tidy(no(b, x, self.g))
+    def state(self): return tidy(rand_vector(self.n, self.d))
+
+    def on_line(self, u, v):
+        r, s = rand_nonzero(self.d), rand_nonzero(self.d)
+        return tidy([add(mul(x, r), mul(y, s)) for x, y in zip(u, v)])
+
+    def pole(self, x, y): return self.away(x, self.leave(y, x))      # for n = 3
+
+
+class Points(Model):
+    """The points of the plane over the rational octonions that have coordinates, and what the noes leave of them."""
+    def __init__(self):
+        self.size = 27
+        self.prepare()
+
+    def p(self, x, y): return trace_product(x, y)
+    def leave(self, x, b): return x if trace_product(x, b) == 0 else excluded_by(excluded_by(x, b), b)
+    def state(self): return point(rand(8, 1), rand(8, 1))
+    def on_line(self, u, v): return self.leave(self.state(), excluded_by(u, v))
+    def pole(self, x, y): return excluded_by(x, y)
+
+
+# ------------------------------------------------------------------ C: what a question changes, from the table alone
+def part_c(model, name, samples):
+    p, leave, between, change, dot = model.p, model.leave, model.between, model.change, model.dot
+    c1 = c2 = c3 = c4 = c5 = c6 = c7 = True
+    no_factor = one_way = True
+    differ = failed = 0
+    for _ in range(samples):
+        c, a, b = model.frame(3)
+        x, y, s = between(c, a), between(c, a), between(b, between(c, a))           # s does not exclude b, the pole
+        xs, ys = leave(x, s), leave(y, s)
+        c1 &= p(x, s) == p(s, x) and (p(x, y) == 1 or p(x, y) + p(x, leave(x, y)) == 1)
+        c1 &= p(x, xs) * p(y, ys) * (1 - p(xs, ys)) == p(s, b) * (1 - p(x, y))
+
+        u, w = between(x, b, c), between(between(c, b), a, c)
+        nu, nw = change(u, c), change(w, c)
+        c2 &= dot(nu, nu) == 1 / p(u, c) - 1
+        c2 &= (p(u, w) / (p(u, c) * p(w, c))
+               == 1 + 2 * dot(nu, nw) + dot(nu, nu) * dot(nw, nw) * p(leave(u, c), leave(w, c)))
+        d = minus(change(x, c), change(y, c))
+        c2 &= dot(d, d) == (1 - p(x, y)) / (p(x, c) * p(y, c))
+        c2 &= model.equal(model.no(b, nw), change(leave(w, b), c))
+
+        v = between(a, b)
+        w = between(a, b, v)
+        f = change(between(c, v), c)
+        back = model.no(leave(w, v), model.no(leave(v, w), f))
+        c3 &= model.equal(back, times(p(v, w), f))
+        no_factor &= model.equal(back, f)
+
+        x = between(between(c, a), b, a, c)
+        x1, x2 = leave(x, b), leave(x, a)
+        c4 &= model.equal(change(x, c), change(x1, c) + change(x2, c))
+        one_way &= model.equal(change(x, c), change(x1, c))
+        n = minus([(1 / p(x, c), x)], [(1 / p(x2, c), x2), (p(x, a) / p(x, c), a)])
+        c4 &= model.equal(model.no(b, n), change(x1, c))
+        c4 &= model.equal(model.no(leave(c, x2), model.no(b, n)), times(p(x2, c), n))
+
+        v = between(a, b)
+        v_opp = leave(a, v)
+        y, z, u = between(c, v), between(c, v), between(v, v_opp)
+        u_opp = leave(v, u)
+        x1, x2 = model.meet(y, v_opp, c, u), model.meet(z, v_opp, c, u_opp)
+        total = leave(model.meet(x1, u_opp, x2, u), v_opp)
+        c5 &= model.equal(change(total, c), change(y, c) + change(z, c))
+        x = model.meet(x1, u_opp, c, v_opp)
+        c5 &= model.equal(change(y, c) + change(leave(leave(x, u), v_opp), c), [])
+
+        v = between(a, b)
+        w, z = between(a, b, v), between(a, b, v)
+        f, g = change(between(c, a), c), change(between(c, a), c)
+        number = p(v, w) / (p(a, v) * p(a, w)) - 1 - (1 / p(a, v) - 1) * (1 / p(a, w) - 1)
+        c6 &= (dot(model.turn(a, w, f), model.turn(a, v, g)) + dot(model.turn(a, v, f), model.turn(a, w, g))
+               == number * dot(f, g))
+        x = between(between(c, a), b, a, c)
+        c6 &= model.equal(change(leave(x, a), c), model.turn(a, leave(x, c), change(leave(x, b), c)))
+
+        def trip(v, w, f): return model.trip(a, v, w, f)
+        differ += not model.equal(trip(v, w, f), trip(w, v, f))
+        failed += not model.equal(trip(v, w, trip(v, z, f)), trip(v, z, trip(v, w, f)))
+        y1, z1, x = leave(a, v), leave(a, w), between(c, a)        # the same excursion, from what the noes leave
+        c7 &= model.equal(change(leave(leave(leave(x, y1), z1), b), c), trip(v, w, change(x, c)))
+    check(f"C1 {name}: Lemma 8(e) and (f), {samples} cases", c1)
+    check(f"C2 {name}: (4.2) to (4.5), {samples} cases", c2)
+    check(f"C3 {name}: Lemma 9, going round, {samples} cases", c3)
+    check(f"C4 {name}: Lemma 10, three ways interfere only in pairs, {samples} cases", c4)
+    check(f"C5 {name}: Lemma 11, the sum and the opposite of changes, {samples} cases", c5)
+    check(f"C6 {name}: (5.3) and (5.4), {samples} cases", c6)
+    order, exchange = {"R": (False, True), "C": (True, True), "H": (True, False), "O": (True, False)}[name]
+    c7 &= (2 * differ > samples if order else differ == 0) and (failed == 0 if exchange else 2 * failed > samples)
+    check(f"C7 {name}: the order of two noes matters in {differ} of {samples} cases, two round trips cannot be "
+          f"exchanged in {failed}", c7)
+    if name == "C":
+        altered("C: the order of two noes never matters", differ == 0)
+    if name == "H":
+        altered("Lemma 9 without the factor p(u, v)", no_factor)
+        altered("Lemma 10 with one of the two changes alone", one_way)
+        altered("H: two round trips can always be exchanged", failed == 0)
+
+
+def part_c_space(samples=12):
+    """In dimension four, over Q(i) and over the rational quaternions."""
+    model = Rays(2, 4)
+    p, leave, between, change, dot = model.p, model.leave, model.between, model.change, model.dot
+    transfer = commutes = born = real_part = True
+    m = 0
     while m < samples:
-        k1, k2 = rand(8, 1), rand(8, 1)
-        if zero(k2) or zero(add(i, mul(k1, conj(k2)))):
+        c, a, b = model.frame(3)
+        v = between(a, b)
+        w, f = between(a, b, v), change(between(c, a), c)
+
+        def order(f): return minus(model.trip(a, v, w, f), model.trip(a, w, v, f))         # a multiple of J on N_a
+        if model.equal(order(f), []):
             continue
-        h, h2 = mul(k1, conj(k2)), mul(conj(k2), k1)
-        im, im2 = [Fr(0)] + h[1:], [Fr(0)] + h2[1:]
-        q = sub(mul(im, im2), mul(im2, im))               # pure, and orthogonal to both imaginary parts
-        if zero(q):
+        k = -dot(order(order(f)), f) / dot(f, f)
+        commutes &= k > 0 and model.equal(order(order(f)), times(-k, f)) and dot(order(f), f) == 0
+        s, t = between(a, model.away(c, a)), between(a, model.away(c, a))              # outside the plane of a, b, c
+        if p(s, t) == 0:
             continue
-        pair, exchanged = [excluding(k1), excluding(k2), b], [excluding(k2), excluding(k1), b]
-        turn = [excluding(sub(inv(q), i)), excluding(i), b]
-        t = rand_nonzero(8, 1)
-        s, w = point(o, t), inv(add(i, h))
-        u = mul(conj(k2), w)
-        t1 = scale(t, 1 + norm(k1))
-        t2 = scale(mul(k2, mul(u, t1)), (1 + norm(k2)) / norm(k2))
-        d1 &= go(pair, s) == point(o, t2) and go(pair, a) == a == go(turn, a)
-        outside += mul(k2, mul(u, t)) != scale(mul(w, t), norm(k2))
-        d2 &= go(turn + pair, s) == go(exchanged + turn, s)
-        differ += go(pair, s) != go(exchanged, s)
+        commutes &= model.equal(order(model.trip(a, s, t, f)), model.trip(a, s, t, order(f)))
+
+        d = model.away(c, a)
+        g, u = between(b, d), between(a, d)                                        # (6.1)
+        part = model.onto(g, d, model.turn(a, u, f))
+        transfer &= model.equal(part, model.turn(a, leave(u, leave(d, g)), f))
+
+        x, y = between(c, a), model.state()
+        if p(y, c) in (0, 1):
+            continue
+        g, h = change(x, c), model.onto(a, leave(y, c), change(y, c))
+        along, across = dot(g, h), dot(order(g), h)
+        born &= p(x, y) == p(x, c) * p(y, c) * ((1 + along) ** 2 + across ** 2 / k)
+        real_part &= p(x, y) == p(x, c) * p(y, c) * (1 + along) ** 2
         m += 1
-    check(f"D1 O: two noes in coordinates, {samples} pairs, {outside} of them outside a quaternion algebra", d1)
-    check(f"D2 O: {differ} of {samples} pairs differ from the exchanged ones, and the excursion of the proof turns "
-          "each round", d2 and differ > samples // 3)
-    altered("O: a pair and the exchanged one lead to the same states", differ == 0)
+    check(f"C8 C: J, (6.1), and that J commutes with the round trips of other planes, {samples} cases",
+          commutes and transfer)
+    check(f"C8 C: the changes with J give the Born rule, {samples} cases", born)
+    altered("C: the Born rule without the part along J", real_part)
+
+    model, c9 = Rays(4, 4), True
+    p, leave, between, g = model.p, model.leave, model.between, model.g
+    for _ in range(samples // 2):
+        c, a, b, d = model.frame(4)
+        v, h, f = between(a, b), between(b, d), model.change(between(c, a), c)
+        v_b, h_b = yes(b, v, g), yes(b, h, g)             # z = v + d r is in the span of h and a
+        r = mul(inv(inner(h_b, h_b, g)), inner(h_b, v_b, g))
+        z = tidy([add(x, y) for x, y in zip(v, yes(d, [mul(x, r) for x in h], g))])
+        c9 &= p(leave(z, d), v) == 1 == p(leave(z, a), h)
+        c9 &= model.equal(model.turn(b, h, model.turn(a, v, f)), model.turn(a, leave(z, b), f))
+    check(f"C9 H: G_h B_v = B_v' for four states that exclude one another, {samples // 2} cases", c9)
+
+
+# ------------------------------------------------------------------ D: the octonion plane in the coordinates of the changes
+def part_d(samples=40):
+    def dot(x, y): return sum(r * s for r, s in zip(x, y))
+    d1 = no_product = True
+    for _ in range(samples):
+        al, be, ga, de = (rand(8) for _ in range(4))
+        x, y, c = point(conj(al), conj(be)), point(conj(ga), conj(de)), point(nul(8), nul(8))
+        left = trace_product(x, y) / (trace_product(x, c) * trace_product(y, c))
+        right = 1 + 2 * dot(al, ga) + 2 * dot(be, de) + norm(al) * norm(ga) + norm(be) * norm(de)
+        mixed = 2 * dot(mul(be, conj(al)), mul(de, conj(ga)))
+        d1 &= left == right + mixed
+        no_product &= left == right
+    check(f"D1 O: (B.2) gives the standard numbers of the octonion plane, {samples} pairs of points", d1)
+    altered("(B.2) without the product of the coordinates", no_product)
 
 
 # ------------------------------------------------------------------ E: partners and qubits
@@ -502,7 +684,7 @@ def part_e(samples=150):
             continue
         e1 &= partners(q, projection(t) if big else neg(projection(s)), x)
         m += 1
-    check(f"E1 Proposition 4: an open question has the partner of the proof, {samples} questions", e1)
+    check(f"E1 Proposition 3: an open question has the partner of the proof, {samples} questions", e1)
     commuting = m = 0
     while m < samples:
         q, r = projection(column(2)), projection(column(2))
@@ -511,6 +693,26 @@ def part_e(samples=150):
         commuting += m_mul(q, r) == m_mul(r, q)
         m += 1
     check(f"E1 in two dimensions different questions are never without order, {samples} pairs", commuting == 0)
+
+    e2, pairs, everything = True, 0, frozenset(range(4))
+    parts = [frozenset(k) for n in (1, 2, 3) for k in itertools.combinations(range(4), n)]
+    for one_part, other in itertools.product(parts, repeat=2):
+        if other in (one_part, everything - one_part):
+            continue
+        if not (one_part & other and everything - one_part - other):
+            other = everything - other                    # name the answers the other way
+        basis = []
+        while len(basis) < 4:
+            v = column(4)
+            for b in basis:
+                v = m_mul(neg(projection(b)), v)
+            if sq(v):
+                basis.append(v)
+        q, r = (combine([(1, projection(basis[k])) for k in part]) for part in (one_part, other))
+        t, u = basis[min(one_part & other)], basis[min(everything - one_part - other)]
+        e2 &= partners(q, r, combine([(1, t), (Fr(rng.randint(1, 5)), u)]))
+        pairs += 1
+    check(f"E2 Proposition 3: different questions without order agree in some state, {pairs} pairs on C^4", e2)
 
     i2, i4 = unit_matrix(2), unit_matrix(4)
     x, y, z = [[c(0), c(1)], [c(1), c(0)]], [[c(0), c(0, -1)], [c(0, 1), c(0)]], [[c(1), c(0)], [c(0), c(-1)]]
@@ -529,12 +731,12 @@ def part_e(samples=150):
             e2 &= combine([(1, m_mul(s1, s2)), (1, m_mul(s2, s1))]) == combine([(2 * dot, i4)])
             e2 &= sq(m_mul(r, v)) == number * sq(v)
             opposite &= sq(m_mul(r, v)) == (1 - dot) / 2 * sq(v)
-        check(f"E2 Proposition 5(b), {name}: p = (1 + n.m)/2, 40 pairs", e2)
+        check(f"E3 Proposition 4(a), {name}: p = (1 + n.m)/2, 40 pairs", e2)
         products = [lead(chosen, i4) for k in range(len(reflections) + 1)
                     for chosen in itertools.combinations(reflections, k)]
         e3 = rank([[entry for row in a for entry in row] for a in products])
         check(f"E3 {name}: the products span a space of dimension {dimension}", e3 == dimension)
-    altered("Proposition 5(b) with p = (1 - n.m)/2", opposite)
+    altered("Proposition 4(a) with p = (1 - n.m)/2", opposite)
 
     e4, m = True, 0
     while m < samples:
@@ -546,7 +748,7 @@ def part_e(samples=150):
         state = combine([(1, kron(y, e)), (r, kron(y_star, e_star))])
         e4 &= partners(kron(projection(y), i2), kron(i2, projection(e)), state)
         m += 1
-    check(f"E4 Proposition 5(c): a question elsewhere is a partner of every question of the qubit, {samples} pairs", e4)
+    check(f"E4 Proposition 4(b): a question elsewhere is a partner of every question of the qubit, {samples} pairs", e4)
     t = 2 * Fr(1, 20) - 1
     check("E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative",
           1 + 2 * t ** 3 - 3 * t ** 2 < 0)
@@ -605,11 +807,11 @@ def part_g(samples=80):
             g1 &= sq(lead([a, b, v], x)) == sq(lead([b, a, v], x))
     x, d = combine([(1, e2), (1, e3)]), combine([(1, e1), (1, e2)])
     g1 &= on_ray(m_mul(no3, x), e2) and on_ray(m_mul(yes3, x), e3)
-    check(f"G1 without (1): the given holds, and the questions of e2 and e3 are partners, {samples} states", g1)
+    check(f"G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, {samples} states", g1)
     never = all(sq(lead([yes3, projection(d)], column(3))) == 0 for _ in range(samples))
     before, later = sq(m_mul(projection(d), d)) / sq(d), sq(lead([no3, projection(d)], d)) / sq(d)
     z = c_add(c(1), omega)
-    check("G1 without (1): the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5",
+    check("G1 without the chain law: the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5",
           never and before == 1 and later == (z[0] ** 2 + z[1] ** 2) / 4 == Fr(4, 5))
     altered("the chain law for the changed question of e3", never and before == later)
 
@@ -625,14 +827,48 @@ def part_g(samples=80):
         g2 &= mixed(w + [b, projection(y)]) == 0
         g2 &= mixed(w + [neg(b), projection(y)]) == mixed(w + [projection(y)])
         m += 1
-    check(f"G2 without (2): the chain law for a mixed own state, {samples} sequences", g2)
+    check(f"G2 without a question for every state: the chain law for a mixed own state, {samples} sequences", g2)
 
-    g3, uses, size = True, 0, 6
-    for _ in range(5):                                    # x ^ 1 is the state that x excludes
+    size = 6
+
+    def random_table():                                   # x ^ 1 is the state that x excludes
         table = [[None] * size for _ in range(size)]
         for x, y in itertools.product(range(size), range(0, size, 2)):
             table[x][y] = Fr(int(x == y)) if x // 2 == y // 2 else Fr(rng.randint(1, 19), 20)
             table[x][y + 1] = 1 - table[x][y]
+        return table
+
+    beside = True
+    for _ in range(5):                                    # a pair (x, i): x is in the table, i in the register
+        table, places = random_table(), list(itertools.product(range(size), repeat=2))
+        subsets = [frozenset(k) for n in range(1, size) for k in itertools.combinations(range(size), n)]
+
+        def lead_pair(w, x, i):
+            r = Fr(1)
+            for a in w:
+                if isinstance(a, frozenset):
+                    r *= int(i in a)
+                else:
+                    r, x = r * table[x][a], a
+            return (r, x, i) if r else 0
+
+        def no_of(a): return frozenset(range(size)) - a if isinstance(a, frozenset) else a ^ 1
+        def own(w): return sum((r[0] for r in (lead_pair(w, x, x) for x in range(size)) if r), Fr(0)) / size
+        beside &= all(any(lead_pair((z, x), i, i) for z in range(size)) for x, i in places)    # all pairs occur
+        for q, r in itertools.product(list(range(size)) + subsets, repeat=2):
+            if not any(lead_pair((no_of(q), r), x, i) for x, i in places):
+                beside &= all(lead_pair((q, r), x, i) == lead_pair((r,), x, i) for x, i in places)
+        for z, a in itertools.product(range(size), subsets):
+            beside &= all(lead_pair((z, a), x, i) == lead_pair((a, z), x, i) for x, i in places)
+        for z in range(size):
+            w, is_z = (frozenset((z, z ^ 1)),), frozenset((z,))
+            beside &= own(w + (z,)) > 0 and own(w + (z ^ 1,)) > 0
+            beside &= own(w + (z, no_of(is_z))) == 0 == own(w + (z ^ 1, is_z))
+    check("G2 a qubit beside a register: the chain law, no order, and an answer that tells the other, 5 tables", beside)
+
+    g3, uses = True, 0
+    for _ in range(5):
+        table = random_table()
 
         def pairs(w):
             r, x = Fr(1), 0
@@ -645,13 +881,15 @@ def part_g(samples=80):
             if all(pairs(w + (q ^ 1, r)) == 0 for w in words):
                 g3 &= all(pairs(w + (q, r)) == pairs(w + (r,)) for w in words)
                 uses += 1
-    check("G3 Theorem 2(b): pairs of states with random numbers obey the chain law, 5 tables", g3 and uses == 5 * size)
+    check("G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables", g3 and uses == 5 * size)
 
 
 part_a()
 part_b()
 for d, name in ((1, "R"), (2, "C"), (4, "H")):
-    part_c(d, name)
+    part_c(Rays(d, 3), name, 16)
+part_c(Points(), "O", 8)
+part_c_space()
 part_d()
 part_e()
 part_f()
