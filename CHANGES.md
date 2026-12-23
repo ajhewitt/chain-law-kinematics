@@ -1,5 +1,5 @@
 # Changes
 
-## Version 1.0 (in preparation)
+## Version 1.0 (December 2026)
 
-The version to be released on Zenodo.
+The version released on Zenodo.

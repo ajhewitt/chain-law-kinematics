@@ -1,89 +1,151 @@
-Run: 2026-12-22 17:43 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-23 02:03 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B kinematics_check.py
 PASS A1 (2.1): one of two answers, and the same answer when put again, 300 sequences
-PASS A2 (1): the chain law, 300 sequences
+PASS A2 Lemma 7: the chain law, 300 sequences
+PASS A2 (1): a question whose answer x settles makes no difference before x, 300 sequences
 PASS A3 (3.1): what a no leaves, 300 states
-PASS A4 Corollary 6: an answer that could not have been otherwise makes no difference, 300 cases
+PASS A4 Corollary 5: an answer that could not have been otherwise makes no difference, 300 cases
 PASS A4 where both answers are possible a question can make a difference, 298 of 300 cases
-PASS B1 Lemma 9(a): commuting projections have no order, and neither spoils the other, 60 pairs
-PASS B2 Lemma 9(a): where they do not commute an answer is spoiled, 60 pairs
-PASS B3 Lemma 9(b): S_R inside S_Q gives no order, 60 pairs
-PASS C1 R: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 R: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 R: two noes exchanged lead to the same states, 150 pairs
-PASS C1 C: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 C: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 C: 113 of 150 pairs differ from the exchanged ones, and no excursion tried turns one round
-PASS C1 H: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 H: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 H: 149 of 150 pairs differ from the exchanged ones, and the excursion of the proof turns each round
-PASS D1 O: two noes in coordinates, 12 pairs, 12 of them outside a quaternion algebra
-PASS D2 O: 12 of 12 pairs differ from the exchanged ones, and the excursion of the proof turns each round
-PASS E1 Proposition 4: an open question has the partner of the proof, 150 questions
+PASS A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), 300 cases
+PASS A6 (8.1): what a question changes has the squared length P(yes) P(no), 300 questions
+PASS A7 Section 8, noise: a noisy question here is an ideal one about here and elsewhere, 40 cases
+PASS B1 Lemma 16(a): commuting projections have no order, and neither spoils the other, 60 pairs
+PASS B2 Lemma 16(a): where they do not commute an answer is spoiled, 60 pairs
+PASS B3 Lemma 16(b): S_R inside S_Q gives no order, 60 pairs
+PASS C1 R: Lemma 8(e) and (f), 16 cases
+PASS C2 R: (4.2) to (4.5), 16 cases
+PASS C3 R: Lemma 9, going round, 16 cases
+PASS C4 R: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 R: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 R: (5.3) and (5.4), 16 cases
+PASS C7 R: the order of two noes matters in 0 of 16 cases, two round trips cannot be exchanged in 0
+PASS C1 C: Lemma 8(e) and (f), 16 cases
+PASS C2 C: (4.2) to (4.5), 16 cases
+PASS C3 C: Lemma 9, going round, 16 cases
+PASS C4 C: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 C: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 C: (5.3) and (5.4), 16 cases
+PASS C7 C: the order of two noes matters in 16 of 16 cases, two round trips cannot be exchanged in 0
+PASS C1 H: Lemma 8(e) and (f), 16 cases
+PASS C2 H: (4.2) to (4.5), 16 cases
+PASS C3 H: Lemma 9, going round, 16 cases
+PASS C4 H: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 H: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 H: (5.3) and (5.4), 16 cases
+PASS C7 H: the order of two noes matters in 16 of 16 cases, two round trips cannot be exchanged in 16
+PASS C1 O: Lemma 8(e) and (f), 8 cases
+PASS C2 O: (4.2) to (4.5), 8 cases
+PASS C3 O: Lemma 9, going round, 8 cases
+PASS C4 O: Lemma 10, three ways interfere only in pairs, 8 cases
+PASS C5 O: Lemma 11, the sum and the opposite of changes, 8 cases
+PASS C6 O: (5.3) and (5.4), 8 cases
+PASS C7 O: the order of two noes matters in 8 of 8 cases, two round trips cannot be exchanged in 8
+PASS C8 C: J, (6.1), and that J commutes with the round trips of other planes, 12 cases
+PASS C8 C: the changes with J give the Born rule, 12 cases
+PASS C9 H: G_h B_v = B_v' for four states that exclude one another, 6 cases
+PASS D1 O: (B.2) gives the standard numbers of the octonion plane, 40 pairs of points
+PASS E1 Proposition 3: an open question has the partner of the proof, 150 questions
 PASS E1 in two dimensions different questions are never without order, 150 pairs
-PASS E2 Proposition 5(b), a qubit beside another system: p = (1 + n.m)/2, 40 pairs
+PASS E2 Proposition 3: different questions without order agree in some state, 168 pairs on C^4
+PASS E3 Proposition 4(a), a qubit beside another system: p = (1 + n.m)/2, 40 pairs
 PASS E3 a qubit beside another system: the products span a space of dimension 4
-PASS E2 Proposition 5(b), five reflections: p = (1 + n.m)/2, 40 pairs
+PASS E3 Proposition 4(a), five reflections: p = (1 + n.m)/2, 40 pairs
 PASS E3 five reflections: the products span a space of dimension 16
-PASS E4 Proposition 5(c): a question elsewhere is a partner of every question of the qubit, 150 pairs
+PASS E4 Proposition 4(b): a question elsewhere is a partner of every question of the qubit, 150 pairs
 PASS E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative
 PASS F1 a sequence here leaves what the partners elsewhere leave in the reverse order, 40 sequences
 PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
-PASS G1 without (1): the given holds, and the questions of e2 and e3 are partners, 80 states
-PASS G1 without (1): the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
-PASS G2 without (2): the chain law for a mixed own state, 80 sequences
-PASS G3 Theorem 2(b): pairs of states with random numbers obey the chain law, 5 tables
+PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
+PASS G1 without the chain law: the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
+PASS G2 without a question for every state: the chain law for a mixed own state, 80 sequences
+PASS G2 without (a), a qubit beside a register: the chain law, no order, and (b), 5 tables
+PASS G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables
+PASS G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables
 
-33 checks, 0 failed
+61 checks, 0 failed
 exit code 0
 
 $ python3 -I -B kinematics_check.py --mutate
 PASS A1 (2.1): one of two answers, and the same answer when put again, 300 sequences
-PASS A2 (1): the chain law, 300 sequences
+PASS A2 Lemma 7: the chain law, 300 sequences
+PASS A2 (1): a question whose answer x settles makes no difference before x, 300 sequences
 PASS A3 (3.1): what a no leaves, 300 states
-PASS A4 Corollary 6: an answer that could not have been otherwise makes no difference, 300 cases
+PASS A4 Corollary 5: an answer that could not have been otherwise makes no difference, 300 cases
 PASS A4 where both answers are possible a question can make a difference, 298 of 300 cases
-PASS B1 Lemma 9(a): commuting projections have no order, and neither spoils the other, 60 pairs
-PASS B2 Lemma 9(a): where they do not commute an answer is spoiled, 60 pairs
-PASS B3 Lemma 9(b): S_R inside S_Q gives no order, 60 pairs
-PASS C1 R: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 R: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 R: two noes exchanged lead to the same states, 150 pairs
-PASS C1 C: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 C: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 C: 113 of 150 pairs differ from the exchanged ones, and no excursion tried turns one round
-PASS C1 H: every number but 0 is an amplitude, up to a positive factor, 150 numbers
-PASS C2 H: products, the conjugate for the exchanged pair, and (4.1), 150 pairs
-PASS C3 H: 149 of 150 pairs differ from the exchanged ones, and the excursion of the proof turns each round
-PASS D1 O: two noes in coordinates, 12 pairs, 12 of them outside a quaternion algebra
-PASS D2 O: 12 of 12 pairs differ from the exchanged ones, and the excursion of the proof turns each round
-PASS E1 Proposition 4: an open question has the partner of the proof, 150 questions
+PASS A5 asking changes P(uv) by at most 2 sqrt(P(uQv) P(uQ'v)), 300 cases
+PASS A6 (8.1): what a question changes has the squared length P(yes) P(no), 300 questions
+PASS A7 Section 8, noise: a noisy question here is an ideal one about here and elsewhere, 40 cases
+PASS B1 Lemma 16(a): commuting projections have no order, and neither spoils the other, 60 pairs
+PASS B2 Lemma 16(a): where they do not commute an answer is spoiled, 60 pairs
+PASS B3 Lemma 16(b): S_R inside S_Q gives no order, 60 pairs
+PASS C1 R: Lemma 8(e) and (f), 16 cases
+PASS C2 R: (4.2) to (4.5), 16 cases
+PASS C3 R: Lemma 9, going round, 16 cases
+PASS C4 R: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 R: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 R: (5.3) and (5.4), 16 cases
+PASS C7 R: the order of two noes matters in 0 of 16 cases, two round trips cannot be exchanged in 0
+PASS C1 C: Lemma 8(e) and (f), 16 cases
+PASS C2 C: (4.2) to (4.5), 16 cases
+PASS C3 C: Lemma 9, going round, 16 cases
+PASS C4 C: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 C: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 C: (5.3) and (5.4), 16 cases
+PASS C7 C: the order of two noes matters in 16 of 16 cases, two round trips cannot be exchanged in 0
+PASS C1 H: Lemma 8(e) and (f), 16 cases
+PASS C2 H: (4.2) to (4.5), 16 cases
+PASS C3 H: Lemma 9, going round, 16 cases
+PASS C4 H: Lemma 10, three ways interfere only in pairs, 16 cases
+PASS C5 H: Lemma 11, the sum and the opposite of changes, 16 cases
+PASS C6 H: (5.3) and (5.4), 16 cases
+PASS C7 H: the order of two noes matters in 16 of 16 cases, two round trips cannot be exchanged in 16
+PASS C1 O: Lemma 8(e) and (f), 8 cases
+PASS C2 O: (4.2) to (4.5), 8 cases
+PASS C3 O: Lemma 9, going round, 8 cases
+PASS C4 O: Lemma 10, three ways interfere only in pairs, 8 cases
+PASS C5 O: Lemma 11, the sum and the opposite of changes, 8 cases
+PASS C6 O: (5.3) and (5.4), 8 cases
+PASS C7 O: the order of two noes matters in 8 of 8 cases, two round trips cannot be exchanged in 8
+PASS C8 C: J, (6.1), and that J commutes with the round trips of other planes, 12 cases
+PASS C8 C: the changes with J give the Born rule, 12 cases
+PASS C9 H: G_h B_v = B_v' for four states that exclude one another, 6 cases
+PASS D1 O: (B.2) gives the standard numbers of the octonion plane, 40 pairs of points
+PASS E1 Proposition 3: an open question has the partner of the proof, 150 questions
 PASS E1 in two dimensions different questions are never without order, 150 pairs
-PASS E2 Proposition 5(b), a qubit beside another system: p = (1 + n.m)/2, 40 pairs
+PASS E2 Proposition 3: different questions without order agree in some state, 168 pairs on C^4
+PASS E3 Proposition 4(a), a qubit beside another system: p = (1 + n.m)/2, 40 pairs
 PASS E3 a qubit beside another system: the products span a space of dimension 4
-PASS E2 Proposition 5(b), five reflections: p = (1 + n.m)/2, 40 pairs
+PASS E3 Proposition 4(a), five reflections: p = (1 + n.m)/2, 40 pairs
 PASS E3 five reflections: the products span a space of dimension 16
-PASS E4 Proposition 5(c): a question elsewhere is a partner of every question of the qubit, 150 pairs
+PASS E4 Proposition 4(b): a question elsewhere is a partner of every question of the qubit, 150 pairs
 PASS E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative
 PASS F1 a sequence here leaves what the partners elsewhere leave in the reverse order, 40 sequences
 PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
-PASS G1 without (1): the given holds, and the questions of e2 and e3 are partners, 80 states
-PASS G1 without (1): the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
-PASS G2 without (2): the chain law for a mixed own state, 80 sequences
-PASS G3 Theorem 2(b): pairs of states with random numbers obey the chain law, 5 tables
-detected (1) for an answer that can follow both answers
+PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
+PASS G1 without the chain law: the probability of e1 + e2 falls from 1 to |1 + omega|^2 / 4 = 4/5
+PASS G2 without a question for every state: the chain law for a mixed own state, 80 sequences
+PASS G2 without (a), a qubit beside a register: the chain law, no order, and (b), 5 tables
+PASS G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables
+PASS G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables
+detected the chain law for an answer that can follow both answers
 detected (3.1) for a state y that does not exclude b
 detected P(uQv) + P(uQ'v) = P(uv) for every question
+detected the bound on what asking changes without the factor 2
+detected (8.1) with the probability of the yes alone
 detected projections that do not commute have no order
-detected C: the exchanged pair has the same amplitude
-detected H: the amplitude of L followed by N taken as lambda(L) lambda(N)
-detected H: the no to b turns every pair round
-detected O: a pair and the exchanged one lead to the same states
-detected Proposition 5(b) with p = (1 - n.m)/2
+detected C: the order of two noes never matters
+detected Lemma 9 without the factor p(u, v)
+detected Lemma 10 with one of the two changes alone
+detected H: two round trips can always be exchanged
+detected C: the Born rule without the part along J
+detected (B.2) without the product of the coordinates
+detected Proposition 4(a) with p = (1 - n.m)/2
 detected a sequence here leaves what the partners elsewhere leave in the same order
 detected the chain law for the changed question of e3
+detected (a) for the qubit beside a register
+detected (b) for the two qubits side by side
 
-33 checks, 0 failed
-11 altered claims, 0 missed
+61 checks, 0 failed
+17 altered claims, 0 missed
 exit code 0
