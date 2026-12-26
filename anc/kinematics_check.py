@@ -40,7 +40,8 @@ E  Partners and qubits (Propositions 3 and 4, Remark 17).
      E3  Proposition 4(a), for a qubit beside another system and for five reflections on C^4, and the
          dimension of the space that the products of these reflections span;
      E4  Proposition 4(b);
-     E5  probabilities that are possible for pairs of states and not for a qubit with a partner.
+     E5  probabilities that are possible for pairs of states and not for a qubit with a partner;
+     E6  the formula for two answers, (7.1), on which the proof of Proposition 4(a) rests.
 F  The source of the chain law (Section 8), for a maximally entangled vector of C^3 x C^3.
      F1  a sequence here leaves what the partners elsewhere leave in the reverse order;
      F2  the four probabilities at the end of that paragraph.
@@ -768,6 +769,36 @@ def part_e(samples=150):
     t = 2 * Fr(1, 20) - 1
     check("E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative",
           1 + 2 * t ** 3 - 3 * t ** 2 < 0)
+
+    def ray(v, w): return sq(m_mul(projection(w), v)) / sq(v)                       # p(v, w) for two states
+    def changes(v, w, x):                    # the product of the changes at v and w that the question x makes, by (4.2)
+        a, b = ray(v, x), ray(w, x)
+        v_x, w_x = m_mul(neg(projection(x)), v), m_mul(neg(projection(x)), w)
+        rest = (1 - a) * (1 - b) * ray(v_x, w_x) if sq(v_x) and sq(w_x) else 0
+        return ((ray(v, w) - rest) / (a * b) - 1) / 2
+    def answer(rank_wanted):                                                       # a random projection of this rank
+        rows = []
+        while len(rows) < rank_wanted:
+            v = column(4)
+            for b in rows:
+                v = m_mul(neg(projection(b)), v)
+            if sq(v):
+                rows.append(v)
+        return combine([(1, projection(b)) for b in rows])
+    e6, no_sign, m = True, True, 0
+    while m < samples:
+        z, q, x = answer(rng.randint(1, 3)), answer(rng.randint(1, 3)), column(4)
+        t, s, w = m_mul(z, x), m_mul(neg(z), x), m_mul(q, x)
+        if not sq(t) or not sq(s) or not sq(w):
+            continue
+        yes_z, yes_q = sq(t) / sq(x), sq(w) / sq(x)
+        left = 2 * yes_z * yes_q * (1 + changes(t, w, x))
+        after_yes, after_no = sq(m_mul(q, t)) / sq(x), sq(m_mul(q, s)) / sq(x)
+        e6 &= left == yes_q + after_yes - after_no
+        no_sign &= left == yes_q + after_yes + after_no
+        m += 1
+    check(f"E6 (7.1): the product of the changes at xZ and xQ, for answers of rank 1 to 3 on C^4, {samples} cases", e6)
+    altered("(7.1) with the no to Z added and not subtracted", no_sign)
 
 
 # ------------------------------------------------------------------ F: the source of the chain law

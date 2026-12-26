@@ -1,4 +1,4 @@
-Run: 2026-12-23 02:03 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-26 17:00 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B kinematics_check.py
 PASS A1 (2.1): one of two answers, and the same answer when put again, 300 sequences
@@ -54,6 +54,7 @@ PASS E3 Proposition 4(a), five reflections: p = (1 + n.m)/2, 40 pairs
 PASS E3 five reflections: the products span a space of dimension 16
 PASS E4 Proposition 4(b): a question elsewhere is a partner of every question of the qubit, 150 pairs
 PASS E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative
+PASS E6 (7.1): the product of the changes at xZ and xQ, for answers of rank 1 to 3 on C^4, 150 cases
 PASS F1 a sequence here leaves what the partners elsewhere leave in the reverse order, 40 sequences
 PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
 PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
@@ -63,7 +64,7 @@ PASS G2 without (a), a qubit beside a register: the chain law, no order, and (b)
 PASS G2 without (b), two qubits side by side: the chain law, no order, and (a), 5 pairs of tables
 PASS G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables
 
-61 checks, 0 failed
+62 checks, 0 failed
 exit code 0
 
 $ python3 -I -B kinematics_check.py --mutate
@@ -120,6 +121,7 @@ PASS E3 Proposition 4(a), five reflections: p = (1 + n.m)/2, 40 pairs
 PASS E3 five reflections: the products span a space of dimension 16
 PASS E4 Proposition 4(b): a question elsewhere is a partner of every question of the qubit, 150 pairs
 PASS E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative
+PASS E6 (7.1): the product of the changes at xZ and xQ, for answers of rank 1 to 3 on C^4, 150 cases
 PASS F1 a sequence here leaves what the partners elsewhere leave in the reverse order, 40 sequences
 PASS F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), 40 sequences
 PASS G1 without the chain law: the given holds, and the questions of e2 and e3 are partners, 80 states
@@ -141,11 +143,12 @@ detected H: two round trips can always be exchanged
 detected C: the Born rule without the part along J
 detected (B.2) without the product of the coordinates
 detected Proposition 4(a) with p = (1 - n.m)/2
+detected (7.1) with the no to Z added and not subtracted
 detected a sequence here leaves what the partners elsewhere leave in the same order
 detected the chain law for the changed question of e3
 detected (a) for the qubit beside a register
 detected (b) for the two qubits side by side
 
-61 checks, 0 failed
-17 altered claims, 0 missed
+62 checks, 0 failed
+18 altered claims, 0 missed
 exit code 0
