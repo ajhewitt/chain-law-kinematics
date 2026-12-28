@@ -12,7 +12,7 @@ The assumptions, the theorems, the propositions and all numbers are those of ver
 - Section 9, *The three states of (2)*: that they exclude one another need not be said. It follows from the rest of (2) with (1).
 - Section 8, *The source of the chain law*: on the convex state spaces of Cassinelli and Lahti a question need only make no difference if its answer is settled by what came before.
 - Section 11, (iii): a ranking of the sequences of answers can take the place of the probabilities (*The chain law: quantum kinematics from a ranking of answers*).
-- Bibliography: this work; the paper on Hermitian spaces is cited by its version 2.3.
+- Bibliography: this work; the paper on Hermitian spaces is cited by its version 2.3. Seven references that were only named are left out: Araki (1980), Cabello (2026), Fivel (2012), Hardy (2001, 2011), Mielnik (1968) and Pusey and Leifer (2015).
 - `anc/`: the script also checks (7.1), as E6; the recorded runs are new.
 
 ## Version 1.0 (December 2026)
