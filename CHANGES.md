@@ -2,18 +2,23 @@
 
 ## Version 1.1 (in preparation)
 
-The assumptions, the theorems, the propositions and all numbers are those of version 1.0.
+Assumption (2) asks for less than in version 1.0. The theorems, the propositions and all numbers are those of version 1.0; Theorem 2(b) says more.
 
-- Abstract: the questions are ideal, and assumption (2) asks for three states that exclude one another.
+- Assumption (2): in version 1.0 any two excursions had to be exchangeable, in every state between *a* and *c*. Now one excursion *y*′*z*′*b*′, in which the order of the two noes matters, need only be exchangeable with those that begin with the same no, in one state *x*. That any two can be exchanged is a result. Lemma 12 has a new proof, from this one state.
+- Theorem 2(b) says also that over the quaternions and the octonions this weaker assumption fails for every excursion in which the order of the two noes matters.
+- Abstract: the questions are ideal, and assumption (2) asks for three states that exclude one another, one round trip and one superposition.
 - Proposition 4, the law of a qubit, is proved from Section 4 alone. The unit vectors are made from the changes, by a formula for two answers, (7.1); neither the Hilbert space nor the classification of Theorem 2 is used. The introduction says so.
 - Lemma 8(e) says also, for a state x that is not on a line, that p(x, v) + p(x, v°) is the same for all states v of the line.
 - Theorem 2(a) rests on Hurwitz's theorem, which holds without a condition on the dimension (Kaplansky 1953), and no longer on the theorem of Urbanik and Wright on absolute-valued algebras.
 - The proof of Proposition 18 no longer refers to a formula in the proof of Proposition 4.
-- Section 9, *The three states of (2)*: that they exclude one another need not be said. It follows from the rest of (2) with (1).
+- Section 9, *The three states of (2)*: that they exclude one another need not be said, if the excursion can be exchanged with every other. It follows from the rest of (2) with (1).
+- Section 8, *The source of the chain law*: the argument for the own state carries over to the states that an answer here asks for.
 - Section 8, *The source of the chain law*: on the convex state spaces of Cassinelli and Lahti a question need only make no difference if its answer is settled by what came before.
 - Section 11, (iii): a ranking of the sequences of answers can take the place of the probabilities (*The chain law: quantum kinematics from a ranking of answers*).
-- Bibliography: this work; the paper on Hermitian spaces is cited by its version 2.3. Seven references that were only named are left out: Araki (1980), Cabello (2026), Fivel (2012), Hardy (2001, 2011), Mielnik (1968) and Pusey and Leifer (2015).
-- `anc/`: the script also checks (7.1), as E6; the recorded runs are new.
+- Sections 10 and 11: the work of Garner, Müller and Dahlsten on a bit in an interferometer, and what could be a source of the latter half of (2).
+- Bibliography: these two works; the paper on Hermitian spaces is cited by its version 2.3. Seven references that were only named are left out: Araki (1980), Cabello (2026), Fivel (2012), Hardy (2001, 2011), Mielnik (1968) and Pusey and Leifer (2015).
+- `anc/`: the script also checks (7.1), as E6, the proof of Lemma 12, as C10, the step to a state in Section 8, as F3, and the three states of (2), as G4; the recorded runs are new.
+- The statement on AI tools names ChatGPT.
 
 ## Version 1.0 (December 2026)
 

@@ -17,7 +17,9 @@ Statement map
   Section 4, (4.2) to (4.5)        C2.
   Lemmas 9, 10 and 11              C3; C4, with the formula in the proof; C5.
   Section 5, (5.3) and (5.4)       C6.
-  Theorem 2(b)                     C7: the table, over R, C, H and O.
+  Lemma 12, the proof              C10: the maps J_w, at one state, over R, C, H and O.
+  Theorem 2(b), assumption (2)     C7: the table, over R, C, H and O, with round trips that begin alike and
+                                   in one state.
   Lemmas 12, 13 and 14 over C      C8: J, (6.1), and that J commutes with the round trips of other planes; the
                                    Born rule from the changes and J.
   Appendix B                       C9: G_h B_v = B_v' for four states over H; D1: equation (B.2) over O.
@@ -34,26 +36,28 @@ Statement map
   Section 8, interference          A5: the bound on what asking changes.
   Section 8, noise                 A7: a noisy question here as an ideal one about here and elsewhere.
   Section 8, source of the
-  chain law                        F1: a sequence here and the partners elsewhere; F2: the four probabilities.
+  chain law                        F1: a sequence here and the partners elsewhere; F2: the four probabilities;
+                                   F3: the step to a state that an answer here asks for.
   Section 9                        G1: without the chain law; G2: without a question for every state, with the
                                    qubit beside a register, without (a), and two qubits side by side,
-                                   without (b).
+                                   without (b); G4: the three states of (2), over C and H.
   Theorems 1 and 2(a),
   Proposition 18                   not checked: the script runs on finite samples and tests no proof.
 
-The script uses exact arithmetic and needs only the Python 3 standard library. It runs for about a
-minute. Run it from this folder:
+The script uses exact arithmetic and needs only the Python 3 standard library. It runs for about two
+minutes. Run it from this folder:
 
   python3 -I -B kinematics_check.py
   python3 -I -B kinematics_check.py --mutate
 
-With --mutate it also runs eighteen altered versions of the claims it checks: the chain law for an
+With --mutate it also runs twenty altered versions of the claims it checks: the chain law for an
 answer that can follow both answers, (3.1) for a state that does not exclude b, questions that never
 make a difference, the bound on what asking changes without its factor 2, (8.1) with the probability of
 the yes alone, projections that do not commute taken as questions without order, two noes over C whose
 order never matters, Lemma 9 without its factor, Lemma 10 with one of the two changes alone, round
 trips over H that can always be exchanged, the Born rule without the part along J, (B.2) without the
 product of the coordinates, the wrong sign in Proposition 4(a), (7.1) with the no to Z added, the
-partners elsewhere in the same order, the chain law in the example without it, (a) for the qubit beside
-a register, and (b) for the two qubits side by side. Each must be detected; the recorded run includes
-this.
+partners elsewhere in the same order, the step to a state for a question that the state does not settle,
+the chain law in the example without it, (a) for the qubit beside a register, (b) for the two qubits
+side by side, and two states kept apart by noes that begin with the no to t. Each must be detected; the
+recorded run includes this.
