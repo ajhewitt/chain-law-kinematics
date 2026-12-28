@@ -9,6 +9,10 @@ The assumptions, the theorems, the propositions and all numbers are those of ver
 - Lemma 8(e) says also, for a state x that is not on a line, that p(x, v) + p(x, v°) is the same for all states v of the line.
 - Theorem 2(a) rests on Hurwitz's theorem, which holds without a condition on the dimension (Kaplansky 1953), and no longer on the theorem of Urbanik and Wright on absolute-valued algebras.
 - The proof of Proposition 18 no longer refers to a formula in the proof of Proposition 4.
+- Section 9, *The three states of (2)*: that they exclude one another need not be said. It follows from the rest of (2) with (1).
+- Section 8, *The source of the chain law*: on the convex state spaces of Cassinelli and Lahti a question need only make no difference if its answer is settled by what came before.
+- Section 11, (iii): a ranking of the sequences of answers can take the place of the probabilities (*The chain law: quantum kinematics from a ranking of answers*).
+- Bibliography: this work; the paper on Hermitian spaces is cited by its version 2.3.
 - `anc/`: the script also checks (7.1), as E6; the recorded runs are new.
 
 ## Version 1.0 (December 2026)
