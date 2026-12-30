@@ -19,6 +19,7 @@ Assumption (2) asks for less than in version 1.0. The theorems, the propositions
 - Bibliography: these two works; the paper on Hermitian spaces is cited by its version 2.3. Seven references that were only named are left out: Araki (1980), Cabello (2026), Fivel (2012), Hardy (2001, 2011), Mielnik (1968) and Pusey and Leifer (2015).
 - `anc/`: the script also checks (7.1), as E6, the proof of Lemma 12, as C10, the step to a state in Section 8, as F3, and the three states of (2), as G4; the recorded runs are new.
 - The statement on AI tools names ChatGPT.
+- Introduction: the two assumptions have headlines in plain words. Section 8, *To know or to change*: for a question put before, the principle of the chapter of 2016 is the chain law.
 
 ## Version 1.0 (December 2026)
 
