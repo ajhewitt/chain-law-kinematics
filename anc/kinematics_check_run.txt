@@ -1,4 +1,4 @@
-Run: 2026-12-28 21:07 UTC, Python 3.13.18 (standard library only)
+Run: 2027-01-02 00:33 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B kinematics_check.py
 PASS A1 (2.1): one of two answers, and the same answer when put again, 300 sequences
@@ -74,8 +74,17 @@ PASS G4 C: the three states that come out, and one round trip exchanged with oth
 PASS G4 H: the noes to states of the line V that are possible in t keep x1 and x2 apart
 PASS G4 H: in a state that does not exclude b the round trip cannot be exchanged with b' or z'b'
 PASS G4 H: the three states that come out, and one round trip exchanged with others in one state in 0 of 12 cases
+PASS G5 R: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 R: which way the round trip went makes no difference, 12 cases
+PASS G5 C: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 C: what is done in the other arm helps in every state or does harm in every state, 12 cases
+PASS G5 H: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 H: what is done in the other arm helps in some states and does harm in others, 12 cases
+PASS G5 H: a round trip turns help into harm, as in the proof, 12 cases
+PASS G5 H: for a single state there is a round trip in the other arm that brings it back, 40 cases
+PASS G5 H: after the round trip with a + b and a(q - 1) + b help is harm and harm is help, 40 cases
 
-73 checks, 0 failed
+82 checks, 0 failed
 exit code 0
 
 $ python3 -I -B kinematics_check.py --mutate
@@ -152,6 +161,15 @@ PASS G4 C: the three states that come out, and one round trip exchanged with oth
 PASS G4 H: the noes to states of the line V that are possible in t keep x1 and x2 apart
 PASS G4 H: in a state that does not exclude b the round trip cannot be exchanged with b' or z'b'
 PASS G4 H: the three states that come out, and one round trip exchanged with others in one state in 0 of 12 cases
+PASS G5 R: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 R: which way the round trip went makes no difference, 12 cases
+PASS G5 C: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 C: what is done in the other arm helps in every state or does harm in every state, 12 cases
+PASS G5 H: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain is given by (9.1), 12 cases
+PASS G5 H: what is done in the other arm helps in some states and does harm in others, 12 cases
+PASS G5 H: a round trip turns help into harm, as in the proof, 12 cases
+PASS G5 H: for a single state there is a round trip in the other arm that brings it back, 40 cases
+PASS G5 H: after the round trip with a + b and a(q - 1) + b help is harm and harm is help, 40 cases
 detected the chain law for an answer that can follow both answers
 detected (3.1) for a state y that does not exclude b
 detected P(uQv) + P(uQ'v) = P(uv) for every question
@@ -172,7 +190,9 @@ detected the chain law for the changed question of e3
 detected (a) for the qubit beside a register
 detected (b) for the two qubits side by side
 detected the noes keep x1 and x2 apart also if they begin with the no to t
+detected (9.1) without the factor 2
+detected H: what is done in the other arm never does harm, or never helps
 
-73 checks, 0 failed
-20 altered claims, 0 missed
+82 checks, 0 failed
+22 altered claims, 0 missed
 exit code 0

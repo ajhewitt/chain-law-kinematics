@@ -41,16 +41,19 @@ Statement map
   Section 9                        G1: without the chain law; G2: without a question for every state, with the
                                    qubit beside a register, without (a), and two qubits side by side,
                                    without (b); G4: the three states of (2), over C and H.
+  Proposition 19                   G5: the gain, (9.1), and its sign over R, C and H in dimension four; the step
+                                   of the proof from one state to another; the two round trips over H that are
+                                   given after the proof.
   Theorems 1 and 2(a),
   Proposition 18                   not checked: the script runs on finite samples and tests no proof.
 
-The script uses exact arithmetic and needs only the Python 3 standard library. It runs for about two
-minutes. Run it from this folder:
+The script uses exact arithmetic and needs only the Python 3 standard library. It runs for two to
+three minutes. Run it from this folder:
 
   python3 -I -B kinematics_check.py
   python3 -I -B kinematics_check.py --mutate
 
-With --mutate it also runs twenty altered versions of the claims it checks: the chain law for an
+With --mutate it also runs 22 altered versions of the claims it checks: the chain law for an
 answer that can follow both answers, (3.1) for a state that does not exclude b, questions that never
 make a difference, the bound on what asking changes without its factor 2, (8.1) with the probability of
 the yes alone, projections that do not commute taken as questions without order, two noes over C whose
@@ -59,5 +62,6 @@ trips over H that can always be exchanged, the Born rule without the part along 
 product of the coordinates, the wrong sign in Proposition 4(a), (7.1) with the no to Z added, the
 partners elsewhere in the same order, the step to a state for a question that the state does not settle,
 the chain law in the example without it, (a) for the qubit beside a register, (b) for the two qubits
-side by side, and two states kept apart by noes that begin with the no to t. Each must be detected; the
+side by side, two states kept apart by noes that begin with the no to t, (9.1) without its factor 2, and
+a plan for the other arm that over H never does harm or never helps. Each must be detected; the
 recorded run includes this.

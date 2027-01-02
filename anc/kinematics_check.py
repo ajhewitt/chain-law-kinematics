@@ -54,7 +54,9 @@ G  The examples of Section 9 and of Theorem 2(c).
          (b), two qubits side by side;
      G3  pairs of states with random numbers obey (1);
      G4  the three states of (2): the noes keep two states apart, a round trip cannot be exchanged with every other in
-         a state that does not exclude b, and the three states at the end of that paragraph.
+         a state that does not exclude b, and the three states at the end of that paragraph;
+     G5  Proposition 19, in dimension four: of what use it is in the other arm which way a round trip went, the step
+         of the proof from one state to another, and what Section 9 says after it about the quaternions.
 
 Run:  python3 -I -B kinematics_check.py            (all checks must pass)
       python3 -I -B kinematics_check.py --mutate   (every altered claim must be detected)
@@ -1055,6 +1057,102 @@ def part_g(samples=80):
             altered("the noes keep x1 and x2 apart also if they begin with the no to t", begins_with_t)
 
 
+def part_g_use(samples=12, states=14):
+    """Proposition 19: a round trip K in one arm, an answer M to it in the other, and the chance to find x again."""
+    for d, name in ((1, "R"), (2, "C"), (4, "H")):
+        model = Rays(d, 4)
+        p, leave, between, dot = model.p, model.leave, model.between, model.dot
+
+        def led(row, f):                                  # the noes to the states of the row, one after the other
+            for v in row:
+                f = model.no(v, f)
+            return f
+
+        same = formula = half = step = True
+        same_in_all = mixed = nothing = 0
+        m = 0
+        while m < samples:
+            a, b, c, e = model.frame(4)
+            y, z, r = between(a, b), between(a, b), between(a, b)
+            noes = [between(c, e) for _ in range(2 + m % 2)]                       # M has three or four noes
+            there, back, plan, reverse_plan = (y, z, b), (z, y, b), noes + [e], noes[::-1] + [e]
+            signs = set()
+            for _ in range(states):
+                x = between(a, c)
+                omega = [(Fr(1), x), (-p(x, a), a), (-p(x, c), c)]
+                one_way, other_way = led(list(there) + plan, [(Fr(1), x)]), led(list(back) + plan, [(Fr(1), x)])
+                both = led(list(back) + reverse_plan, [(Fr(1), x)])
+                same &= sum(k for k, _ in one_way) == sum(k for k, _ in other_way) == sum(k for k, _ in both)
+                same &= model.value(one_way, x) == model.value(both, x)
+                gain = model.value(one_way, x) - model.value(other_way, x)
+                product = dot(led(plan, minus(led(there, omega), led(back, omega))), omega)
+                formula &= gain == 2 * product
+                half &= gain == product
+                signs.add((gain > 0) - (gain < 0))
+            if signs == {0} and name != "R":              # the order of the noes does not matter in one of the arms
+                continue
+            m += 1
+            nothing += signs == {0}
+            same_in_all += signs in ({1}, {-1})
+            mixed += signs == {1, -1}
+            if name == "R":
+                continue
+
+            def skew(row, turned, f): return minus(led(row, f), led(turned, f))
+            def j_u(f): return skew(there, back, f)
+            def j_w(f): return skew((y, r, b), (r, y, b), f)
+            lam = dot(j_u(j_w(omega)) + j_w(j_u(omega)), omega) / (2 * dot(j_u(j_u(omega)), omega))
+            def j_rest(f): return minus(j_w(f), times(lam, j_u(f)))
+            f, g = omega, j_rest(omega)
+            step &= dot(led(plan, j_u(g)), g) * dot(f, f) == -dot(g, g) * dot(led(plan, j_u(f)), f)
+        check(f"G5 {name}: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain "
+              f"is given by (9.1), {samples} cases", same and formula)
+        if name == "R":
+            check(f"G5 R: which way the round trip went makes no difference, {samples} cases", nothing == samples)
+        if name == "C":
+            check(f"G5 C: what is done in the other arm helps in every state or does harm in every state, {samples} cases",
+                  same_in_all == samples and step)
+            altered("(9.1) without the factor 2", half)
+        if name == "H":
+            check(f"G5 H: what is done in the other arm helps in some states and does harm in others, {samples} cases",
+                  mixed == samples)
+            check(f"G5 H: a round trip turns help into harm, as in the proof, {samples} cases", step)
+            altered("H: what is done in the other arm never does harm, or never helps", mixed == 0)
+
+    # the end of Section 9, over the rational quaternions, for unit vectors a, b, c and the amplitudes of round trips
+    def amplitude(eta, zeta):                             # of y'z'b' for y = a + b eta and z = a + b zeta
+        k = add(mul(conj(zeta), eta), scale(one(4), norm(eta) * norm(zeta)))
+        return scale(k, 1 / ((1 + norm(eta)) * (1 + norm(zeta))))
+
+    def found(lam, mu, al, ga):                           # K takes a to a lam, M takes c to c mu, x = a al + c ga
+        return norm(add(mul(conj(al), mul(lam, al)), mul(conj(ga), mul(mu, ga)))) / (norm(al) + norm(ga))
+
+    single = turned = after_it = True
+    m = 0
+    while m < 40:
+        lam, mu, al, ga = amplitude(rand_nonzero(4), rand_nonzero(4)), rand_nonzero(4), rand_nonzero(4), rand_nonzero(4)
+        im = [Fr(0)] + lam[1:]
+        w = [Fr(0)] + rand(4)[1:]
+        q = sub(mul(im, w), mul(w, im))                   # it changes its sign with Im lam: q Im lam = - Im lam q
+        if zero(q) or zero(mu[1:]):
+            continue
+        m += 1
+        copy = mul(mul(ga, inv(al)), mul(lam, mul(al, inv(ga))))
+        u, v = mul(lam, al), mul(copy, ga)                # x is led to a u + c v
+        single &= zero(sub(mul(inv(al), u), mul(inv(ga), v)))
+        turned &= mul(q, im) == scale(mul(im, q), -1)
+        k = amplitude(one(4), inv(sub(q, one(4))))        # y = a + b, z = a (q - 1) + b
+        ratio = mul(k, inv(q))
+        turned &= ratio[0] > 0 and zero(ratio[1:])
+        before = found(lam, mu, al, ga) - found(conj(lam), mu, al, ga)
+        al = mul(k, al)
+        after_ = found(lam, mu, al, ga) - found(conj(lam), mu, al, ga)
+        after_it &= (before > 0) == (after_ < 0) and (before < 0) == (after_ > 0)
+    check("G5 H: for a single state there is a round trip in the other arm that brings it back, 40 cases", single)
+    check("G5 H: after the round trip with a + b and a(q - 1) + b help is harm and harm is help, 40 cases",
+          turned and after_it)
+
+
 part_a()
 part_b()
 for d, name in ((1, "R"), (2, "C"), (4, "H")):
@@ -1065,6 +1163,7 @@ part_d()
 part_e()
 part_f()
 part_g()
+part_g_use()
 
 if MUTATE:
     for name, holds in claims:
