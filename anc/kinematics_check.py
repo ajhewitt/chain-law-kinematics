@@ -29,10 +29,12 @@ C  What a question changes, over Q, Q(i), the rational quaternions and the ratio
      C4  Lemma 10: three ways interfere only in pairs, with the formula in its proof;
      C5  Lemma 11: the sum and the opposite of changes are changes;
      C6  (5.3) and (5.4);
-     C7  the table of Theorem 2(b);
+     C7  the table of Theorem 2(b), with round trips that begin alike and in one state, as in assumption (2);
      C8  over Q(i), in dimension four: the difference between the two orders is a multiple of J, (6.1), J commutes
          with the round trips of other planes (Lemma 13), and with J the changes give the Born rule (Lemma 14);
-     C9  over the quaternions, in dimension four: G_h B_v = B_v' (Appendix B).
+     C9  over the quaternions, in dimension four: G_h B_v = B_v' (Appendix B);
+     C10 the maps J_w in the proof of Lemma 12: J_w J_u + J_u J_w is a number, and J_w and J_u take the change at one
+         state to multiples of one vector over Q(i) and not over the quaternions and the octonions.
 D  The octonion plane: the coordinates of the changes give the standard numbers, (B.2).
 E  Partners and qubits (Propositions 3 and 4, Remark 17).
      E1  the partner in the proof of Proposition 3, and that there is none in two dimensions;
@@ -40,15 +42,21 @@ E  Partners and qubits (Propositions 3 and 4, Remark 17).
      E3  Proposition 4(a), for a qubit beside another system and for five reflections on C^4, and the
          dimension of the space that the products of these reflections span;
      E4  Proposition 4(b);
-     E5  probabilities that are possible for pairs of states and not for a qubit with a partner.
+     E5  probabilities that are possible for pairs of states and not for a qubit with a partner;
+     E6  the formula for two answers, (7.1), on which the proof of Proposition 4(a) rests.
 F  The source of the chain law (Section 8), for a maximally entangled vector of C^3 x C^3.
      F1  a sequence here leaves what the partners elsewhere leave in the reverse order;
-     F2  the four probabilities at the end of that paragraph.
+     F2  the four probabilities at the end of that argument;
+     F3  the step from the own state to a state that an answer here asks for.
 G  The examples of Section 9 and of Theorem 2(c).
      G1  without the chain law;
      G2  without a question for every state: a mixed own state; without (a), a qubit beside a register; without
          (b), two qubits side by side;
-     G3  pairs of states with random numbers obey (1).
+     G3  pairs of states with random numbers obey (1);
+     G4  the three states of (2): the noes keep two states apart, a round trip cannot be exchanged with every other in
+         a state that does not exclude b, and the three states at the end of that paragraph;
+     G5  Proposition 19, in dimension four: of what use it is in the other arm which way a round trip went, the step
+         of the proof from one state to another, and what Section 9 says after it about the quaternions.
 
 Run:  python3 -I -B kinematics_check.py            (all checks must pass)
       python3 -I -B kinematics_check.py --mutate   (every altered claim must be detected)
@@ -486,6 +494,10 @@ class Model:
         """B_v f for f in N_a, as in (5.1)."""
         return minus(times(1 / self.p(a, v), self.onto(v, a, f)), f)
 
+    def turn_back(self, a, v, b, g):
+        """B_v^* g for g in N_b."""
+        return times(1 / self.p(a, v), self.onto(a, v, self.onto(v, b, g)))
+
     def trip(self, a, v, w, f):
         """The excursion y'z'b' on N_a; v and w are the opposites of y and z."""
         return self.onto(a, w, self.onto(w, v, self.onto(v, a, f)))
@@ -529,8 +541,9 @@ class Points(Model):
 # ------------------------------------------------------------------ C: what a question changes, from the table alone
 def part_c(model, name, samples):
     p, leave, between, change, dot = model.p, model.leave, model.between, model.change, model.dot
-    c1 = c2 = c3 = c4 = c5 = c6 = c7 = True
+    c1 = c2 = c3 = c4 = c5 = c6 = c7 = c10 = True
     no_factor = one_way = True
+    apart = 0
     differ = failed = 0
     for _ in range(samples):
         c, a, b = model.frame(3)
@@ -585,6 +598,13 @@ def part_c(model, name, samples):
         def trip(v, w, f): return model.trip(a, v, w, f)
         differ += not model.equal(trip(v, w, f), trip(w, v, f))
         failed += not model.equal(trip(v, w, trip(v, z, f)), trip(v, z, trip(v, w, f)))
+
+        def skew(w, f):                                            # B_v^* B_w less its adjoint, a multiple of J_w
+            return minus(model.turn_back(a, v, b, model.turn(a, w, f)), model.turn_back(a, w, b, model.turn(a, v, f)))
+        jw, jz = skew(w, f), skew(z, f)
+        both = skew(w, jz) + skew(z, jw)
+        c10 &= dot(jw, f) == 0 and model.equal(both, times(dot(both, f) / dot(f, f), f))
+        apart += dot(jw, jz) ** 2 != dot(jw, jw) * dot(jz, jz)
         y1, z1, x = leave(a, v), leave(a, w), between(c, a)        # the same excursion, from what the noes leave
         c7 &= model.equal(change(leave(leave(leave(x, y1), z1), b), c), trip(v, w, change(x, c)))
     check(f"C1 {name}: Lemma 8(e) and (f), {samples} cases", c1)
@@ -595,8 +615,11 @@ def part_c(model, name, samples):
     check(f"C6 {name}: (5.3) and (5.4), {samples} cases", c6)
     order, exchange = {"R": (False, True), "C": (True, True), "H": (True, False), "O": (True, False)}[name]
     c7 &= (2 * differ > samples if order else differ == 0) and (failed == 0 if exchange else 2 * failed > samples)
-    check(f"C7 {name}: the order of two noes matters in {differ} of {samples} cases, two round trips cannot be "
-          f"exchanged in {failed}", c7)
+    check(f"C7 {name}: the order of two noes matters in {differ} of {samples} cases, two round trips that begin alike "
+          f"cannot be exchanged in {failed}", c7)
+    c10 &= apart == 0 if exchange else 2 * apart > samples
+    check(f"C10 {name}: Lemma 12, J_w J_u + J_u J_w is a number, and J_w and J_u differ in direction at one state in "
+          f"{apart} of {samples} cases", c10)
     if name == "C":
         altered("C: the order of two noes never matters", differ == 0)
     if name == "H":
@@ -769,6 +792,36 @@ def part_e(samples=150):
     check("E5 three questions with p = 1/20 for each two: no unit vectors, as the determinant is negative",
           1 + 2 * t ** 3 - 3 * t ** 2 < 0)
 
+    def ray(v, w): return sq(m_mul(projection(w), v)) / sq(v)                       # p(v, w) for two states
+    def changes(v, w, x):                    # the product of the changes at v and w that the question x makes, by (4.2)
+        a, b = ray(v, x), ray(w, x)
+        v_x, w_x = m_mul(neg(projection(x)), v), m_mul(neg(projection(x)), w)
+        rest = (1 - a) * (1 - b) * ray(v_x, w_x) if sq(v_x) and sq(w_x) else 0
+        return ((ray(v, w) - rest) / (a * b) - 1) / 2
+    def answer(rank_wanted):                                                       # a random projection of this rank
+        rows = []
+        while len(rows) < rank_wanted:
+            v = column(4)
+            for b in rows:
+                v = m_mul(neg(projection(b)), v)
+            if sq(v):
+                rows.append(v)
+        return combine([(1, projection(b)) for b in rows])
+    e6, no_sign, m = True, True, 0
+    while m < samples:
+        z, q, x = answer(rng.randint(1, 3)), answer(rng.randint(1, 3)), column(4)
+        t, s, w = m_mul(z, x), m_mul(neg(z), x), m_mul(q, x)
+        if not sq(t) or not sq(s) or not sq(w):
+            continue
+        yes_z, yes_q = sq(t) / sq(x), sq(w) / sq(x)
+        left = 2 * yes_z * yes_q * (1 + changes(t, w, x))
+        after_yes, after_no = sq(m_mul(q, t)) / sq(x), sq(m_mul(q, s)) / sq(x)
+        e6 &= left == yes_q + after_yes - after_no
+        no_sign &= left == yes_q + after_yes + after_no
+        m += 1
+    check(f"E6 (7.1): the product of the changes at xZ and xQ, for answers of rank 1 to 3 on C^4, {samples} cases", e6)
+    altered("(7.1) with the no to Z added and not subtracted", no_sign)
+
 
 # ------------------------------------------------------------------ F: the source of the chain law
 def part_f(samples=40):
@@ -802,9 +855,26 @@ def part_f(samples=40):
                                          [elsewhere(r)] + there, w_here + [here(r)])]
         f2 &= len(set(four)) == 1
         m += 1
+    f3 = any_question = True
+    for _ in range(samples):
+        x = projection(column(3))
+        y = m_mul(neg(x), column(3))
+        q = x if not sq(y) else combine([(1, x), (1, projection(y))])       # certain in x
+        r = projection(column(3))
+        w = [here(answer()) for _ in range(rng.randint(1, 3))]
+
+        def prob_of(*v): return sq(lead(list(v), e))
+        px = prob_of(here(x))
+        f3 &= prob_of(here(x), here(neg(q))) == 0 == prob_of(here(neg(q)), here(x))
+        f3 &= prob_of(here(q), here(x)) == prob_of(here(x), elsewhere(q))
+        f3 &= prob_of(here(q), here(x), elsewhere(x)) == prob_of(here(x), here(q), here(x)) == px
+        f3 &= prob_of(*w, here(q), here(x)) == prob_of(*w, here(x))
+        any_question &= prob_of(*w, here(r), here(x)) == prob_of(*w, here(x))
     check(f"F1 a sequence here leaves what the partners elsewhere leave in the reverse order, {samples} sequences", f1)
     check(f"F2 P(wQR) = P(R~Q~w~) = P(R~w~) = P(wR), {samples} sequences", f2)
+    check(f"F3 from the own state to a state x: P(Q'x) = 0 and P(wQx) = P(wx) if Q is certain in x, {samples} cases", f3)
     altered("a sequence here leaves what the partners elsewhere leave in the same order", same_order)
+    altered("P(wQx) = P(wx) for a question Q that x does not settle", any_question)
 
 
 # ------------------------------------------------------------------ G: the examples
@@ -925,6 +995,163 @@ def part_g(samples=80):
                 uses += 1
     check("G3 Theorem 2(c): pairs of states with random numbers obey the chain law, 5 tables", g3 and uses == 5 * size)
 
+    for d, name in ((2, "C"), (4, "H")):
+        model = Rays(d, 3)
+        p, leave = model.p, model.leave
+
+        def lead_by(x, *states):                          # the noes to the states, one after the other; None if impossible
+            for v in states:
+                if x is None or p(x, v) == 1:
+                    return None
+                x = leave(x, v)
+            return x
+
+        def on(u, v, *others):                            # a state of the line that is none of the others and excludes none
+            while True:
+                x = model.on_line(u, v)
+                if all(0 < p(x, y) < 1 for y in (u, v) + others):
+                    return x
+
+        keep = begins_with_t = never = three = True
+        exchanged = trips = 0
+        for _ in range(12):
+            b = model.state()
+            a = model.state()
+            if p(a, b) in (0, 1):
+                continue
+            d_ = leave(a, b)
+            pole = model.away(b, d_)                       # excludes the line V through a and b
+            t = on(a, b)
+            x1 = on(pole, on(a, b, t))                     # not on V
+            x2 = on(x1, t)
+            for k in range(1, 4):
+                row = []
+                while len(row) < k:
+                    row = [on(a, b) for _ in range(k)]
+                    if lead_by(t, *row) is None:
+                        row = []
+                keep &= p(lead_by(x1, *row), lead_by(x2, *row)) != 1
+                begins_with_t &= p(lead_by(x1, t, *row), lead_by(x2, t, *row)) != 1
+            y, z = on(a, b, d_), on(a, b, d_)
+            if p(y, z) in (0, 1):
+                continue
+            trip = (y, z, b)
+            never &= p(x1, b) not in (0, 1)
+            never &= p(lead_by(x1, *trip, b), lead_by(x1, b, *trip)) != 1
+            never &= p(lead_by(x1, b, z, b, z, b), lead_by(x1, z, b, b, z, b)) != 1
+            x = on(pole, d_)                               # excludes b
+            c_ = leave(x, d_)
+            three &= p(b, d_) == p(b, c_) == p(c_, d_) == p(x, b) == 0
+            r = on(a, b, d_)
+            other = (y, r, b)
+            if lead_by(a, *other) is None:
+                continue
+            trips += 1
+            exchanged += p(lead_by(x, *trip, *other), lead_by(x, *other, *trip)) == 1
+        three &= trips > 5 and exchanged == (trips if name == "C" else 0)
+        check(f"G4 {name}: the noes to states of the line V that are possible in t keep x1 and x2 apart", keep)
+        check(f"G4 {name}: in a state that does not exclude b the round trip cannot be exchanged with b' or z'b'", never)
+        check(f"G4 {name}: the three states that come out, and one round trip exchanged with others in one state in "
+              f"{exchanged} of {trips} cases", three)
+        if name == "C":
+            altered("the noes keep x1 and x2 apart also if they begin with the no to t", begins_with_t)
+
+
+def part_g_use(samples=12, states=14):
+    """Proposition 19: a round trip K in one arm, an answer M to it in the other, and the chance to find x again."""
+    for d, name in ((1, "R"), (2, "C"), (4, "H")):
+        model = Rays(d, 4)
+        p, leave, between, dot = model.p, model.leave, model.between, model.dot
+
+        def led(row, f):                                  # the noes to the states of the row, one after the other
+            for v in row:
+                f = model.no(v, f)
+            return f
+
+        same = formula = half = step = True
+        same_in_all = mixed = nothing = 0
+        m = 0
+        while m < samples:
+            a, b, c, e = model.frame(4)
+            y, z, r = between(a, b), between(a, b), between(a, b)
+            noes = [between(c, e) for _ in range(2 + m % 2)]                       # M has three or four noes
+            there, back, plan, reverse_plan = (y, z, b), (z, y, b), noes + [e], noes[::-1] + [e]
+            signs = set()
+            for _ in range(states):
+                x = between(a, c)
+                omega = [(Fr(1), x), (-p(x, a), a), (-p(x, c), c)]
+                one_way, other_way = led(list(there) + plan, [(Fr(1), x)]), led(list(back) + plan, [(Fr(1), x)])
+                both = led(list(back) + reverse_plan, [(Fr(1), x)])
+                same &= sum(k for k, _ in one_way) == sum(k for k, _ in other_way) == sum(k for k, _ in both)
+                same &= model.value(one_way, x) == model.value(both, x)
+                gain = model.value(one_way, x) - model.value(other_way, x)
+                product = dot(led(plan, minus(led(there, omega), led(back, omega))), omega)
+                formula &= gain == 2 * product
+                half &= gain == product
+                signs.add((gain > 0) - (gain < 0))
+            if signs == {0} and name != "R":              # the order of the noes does not matter in one of the arms
+                continue
+            m += 1
+            nothing += signs == {0}
+            same_in_all += signs in ({1}, {-1})
+            mixed += signs == {1, -1}
+            if name == "R":
+                continue
+
+            def skew(row, turned, f): return minus(led(row, f), led(turned, f))
+            def j_u(f): return skew(there, back, f)
+            def j_w(f): return skew((y, r, b), (r, y, b), f)
+            lam = dot(j_u(j_w(omega)) + j_w(j_u(omega)), omega) / (2 * dot(j_u(j_u(omega)), omega))
+            def j_rest(f): return minus(j_w(f), times(lam, j_u(f)))
+            f, g = omega, j_rest(omega)
+            step &= dot(led(plan, j_u(g)), g) * dot(f, f) == -dot(g, g) * dot(led(plan, j_u(f)), f)
+        check(f"G5 {name}: KM, K*M and K*M* are equally likely, x is found as often after K*M* as after KM, and the gain "
+              f"is given by (9.1), {samples} cases", same and formula)
+        if name == "R":
+            check(f"G5 R: which way the round trip went makes no difference, {samples} cases", nothing == samples)
+        if name == "C":
+            check(f"G5 C: what is done in the other arm helps in every state or does harm in every state, {samples} cases",
+                  same_in_all == samples and step)
+            altered("(9.1) without the factor 2", half)
+        if name == "H":
+            check(f"G5 H: what is done in the other arm helps in some states and does harm in others, {samples} cases",
+                  mixed == samples)
+            check(f"G5 H: a round trip turns help into harm, as in the proof, {samples} cases", step)
+            altered("H: what is done in the other arm never does harm, or never helps", mixed == 0)
+
+    # the end of Section 9, over the rational quaternions, for unit vectors a, b, c and the amplitudes of round trips
+    def amplitude(eta, zeta):                             # of y'z'b' for y = a + b eta and z = a + b zeta
+        k = add(mul(conj(zeta), eta), scale(one(4), norm(eta) * norm(zeta)))
+        return scale(k, 1 / ((1 + norm(eta)) * (1 + norm(zeta))))
+
+    def found(lam, mu, al, ga):                           # K takes a to a lam, M takes c to c mu, x = a al + c ga
+        return norm(add(mul(conj(al), mul(lam, al)), mul(conj(ga), mul(mu, ga)))) / (norm(al) + norm(ga))
+
+    single = turned = after_it = True
+    m = 0
+    while m < 40:
+        lam, mu, al, ga = amplitude(rand_nonzero(4), rand_nonzero(4)), rand_nonzero(4), rand_nonzero(4), rand_nonzero(4)
+        im = [Fr(0)] + lam[1:]
+        w = [Fr(0)] + rand(4)[1:]
+        q = sub(mul(im, w), mul(w, im))                   # it changes its sign with Im lam: q Im lam = - Im lam q
+        if zero(q) or zero(mu[1:]):
+            continue
+        m += 1
+        copy = mul(mul(ga, inv(al)), mul(lam, mul(al, inv(ga))))
+        u, v = mul(lam, al), mul(copy, ga)                # x is led to a u + c v
+        single &= zero(sub(mul(inv(al), u), mul(inv(ga), v)))
+        turned &= mul(q, im) == scale(mul(im, q), -1)
+        k = amplitude(one(4), inv(sub(q, one(4))))        # y = a + b, z = a (q - 1) + b
+        ratio = mul(k, inv(q))
+        turned &= ratio[0] > 0 and zero(ratio[1:])
+        before = found(lam, mu, al, ga) - found(conj(lam), mu, al, ga)
+        al = mul(k, al)
+        after_ = found(lam, mu, al, ga) - found(conj(lam), mu, al, ga)
+        after_it &= (before > 0) == (after_ < 0) and (before < 0) == (after_ > 0)
+    check("G5 H: for a single state there is a round trip in the other arm that brings it back, 40 cases", single)
+    check("G5 H: after the round trip with a + b and a(q - 1) + b help is harm and harm is help, 40 cases",
+          turned and after_it)
+
 
 part_a()
 part_b()
@@ -936,6 +1163,7 @@ part_d()
 part_e()
 part_f()
 part_g()
+part_g_use()
 
 if MUTATE:
     for name, holds in claims:
